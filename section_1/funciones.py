@@ -1,39 +1,45 @@
 import pandas as pd
 
+#####################################################################################################################
+# Creación del DataFrame partidos
 
 def crear_partidos(df_matches2026_raw, df_referees_raw, df_teams_raw, df_venues_raw):
+
+    # Creamos el DataFrame de partidos usando df_matches2026_raw como base
     partidos = df_matches2026_raw[['match_id', 'date', 'stage_id', 'venue_id', 'home_team_id', 'away_team_id', 
                                    'home_score', 'away_score', 'result_type', 'home_penalty_score', 
                                    'away_penalty_score', 'referee_id']]
+    
+    # Renombramos las columnas
     partidos = partidos.rename(columns={'match_id': 'index_partido', 'date': 'fecha_partido', 'stage_id': 'ronda', 
                                         'venue_id': 'estadio', 'home_team_id': 'seleccion_local', 'away_team_id': 
                                         'seleccion_visitante', 'home_score': 'marcador_local', 'away_score': 
                                         'marcador_visitante', 'result_type': 'prorroga', 'home_penalty_score': 
                                         'penalty_local', 'away_penalty_score': 'penalty_visitante', 
                                         'referee_id': 'arbitro_partido'})
+    
     partidos = partidos.drop_duplicates()
 
+    # Transformamos la columna index_partido a int y la marcamos cómo índice del DataFrame
     partidos['index_partido'] = partidos['index_partido'].astype(int)
     partidos = partidos.set_index('index_partido')
 
+    # Se hace algo con las fechas
     partidos['fecha_partido'] = partidos['fecha_partido'].replace({'de junio de': 'june', 'de julio de': 'july', 'T19:00:00Z':''}, regex=True)
     partidos['fecha_partido'] = pd.to_datetime(partidos['fecha_partido'], format='mixed')
 
+    # Reemplazamos cada número con la fase a la que representa
     partidos['ronda'] = partidos['ronda'].replace({1: 'grupos', 2:'dieciseisavos', 3: 'octavos', 4:'cuartos', 5:'semifinal', 6:'tercero', 7:'final'})
 
-    df_venues_raw['venue_id'] = df_venues_raw['venue_id'].astype(int)
+    # Limpiando y asociando las ciudades, los países y los estadios
+    venues = (df_venues_raw
+          .assign(venue_id=lambda d: d['venue_id'].astype(int))
+          .drop_duplicates(subset='venue_id')
+          .set_index('venue_id'))
 
-    df_venues_map = df_venues_raw.set_index('venue_id')['city']
-    df_venues_map = df_venues_map.drop_duplicates()
-    partidos.insert(3, 'ciudad_partido', partidos['estadio'].map(df_venues_map))
-
-    df_venues_map = df_venues_raw.set_index('venue_id')['country']
-    df_venues_map = df_venues_map.drop_duplicates()
-    partidos.insert(4, 'pais_partido', partidos['estadio'].map(df_venues_map))
-
-    df_venues_map = df_venues_raw.set_index('venue_id')['stadium_name']
-    df_venues_map = df_venues_map.drop_duplicates()
-    partidos['estadio'] = partidos['estadio'].map(df_venues_map)
+    partidos.insert(3, 'ciudad_partido', partidos['estadio'].map(venues['city'].str.strip()))
+    partidos.insert(4, 'pais_partido',   partidos['estadio'].map(venues['country'].str.strip().str.upper()))
+    partidos['estadio'] = partidos['estadio'].map(venues['stadium_name'].str.strip())
 
     df_teams_map = df_teams_raw.set_index('team_id')['team_name']
     df_teams_map = df_teams_map[df_teams_map.index.notna()]
@@ -61,6 +67,8 @@ def crear_partidos(df_matches2026_raw, df_referees_raw, df_teams_raw, df_venues_
 
     return partidos
 
+#####################################################################################################################
+# Creación del DataFrame jugadores
 
 def crear_jugadores(df_teams_raw, df_playerstats_raw, df_squads_raw):
     jugadores = pd.merge(df_squads_raw[['player_id', 'player_name', 'team_id', 'club_team', 'caps', 'position', 
@@ -104,6 +112,10 @@ def crear_jugadores(df_teams_raw, df_playerstats_raw, df_squads_raw):
     jugadores = jugadores.drop(columns=['player_id'])
 
     return jugadores
+
+
+#####################################################################################################################
+# Creación del DataFrame eventos
 
 def crear_eventos(df_register_raw, df_squads_raw, df_teams_raw):
     eventos = df_register_raw[['event_id', 'minute', 'match_id', 'player_id', 'event_type', 'team_id']]
