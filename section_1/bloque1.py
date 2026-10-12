@@ -12,6 +12,7 @@ Salida:     partidosWC26.xlsx, eventosWC26.xlsx, jugadoresWC2026.xlsx
 # =====================================================================================
 from pathlib import Path
 import pandas as pd
+from sklearn.linear_model import LinearRegression
 
 # Rutas relativas a la ubicación de este script: el repositorio debe poder
 # ejecutarse en cualquier equipo (requisito del Bloque 4).
@@ -161,12 +162,6 @@ def crear_partidos(df_matches2026_raw, df_referees_raw, df_teams_raw, df_venues_
 
     partidos['prorroga'] = partidos['prorroga'].map({'Regular': 'NO', 'AET': 'SI'})
 
-    partidos['penalty_local'] = partidos['penalty_local'].fillna(0)
-    partidos['penalty_local'] = partidos['penalty_local'].astype(int)
-
-    partidos['penalty_visitante'] = partidos['penalty_visitante'].fillna(0)
-    partidos['penalty_visitante'] = partidos['penalty_visitante'].astype(int)
-
     df_referees_map = df_referees_raw.set_index('referee_id')['name']
     df_referees_map = df_referees_map.drop_duplicates()
     partidos['arbitro_partido'] = partidos['arbitro_partido'].map(df_referees_map)
@@ -210,15 +205,6 @@ def crear_jugadores(df_teams_raw, df_playerstats_raw, df_squads_raw):
     df_position_map = df_position_map[df_position_map.index]
     jugadores['posicion'] = jugadores['posicion'].map(df_position_map)
 
-    jugadores['valor_mercado'] = jugadores['valor_mercado'].fillna('-1')
-    jugadores['valor_mercado'] = jugadores['valor_mercado'].astype(float)
-    
-
-    for stats in ['partidos_seleccion', 'partidos_jugados', 'minutos_jugados', 'goles', 'asistencias', 'tiros',
-                  'tarjetas_amarillas', 'tarjetas_rojas', 'paradas', 'goles_concedidos', 'calificacion_media']:
-        jugadores[stats] = jugadores[stats].fillna('-1')
-        jugadores[stats] = jugadores[stats].astype(int)
-
     jugadores = jugadores.drop(columns=['player_id'])
 
     return jugadores
@@ -239,9 +225,6 @@ def crear_eventos(df_register_raw, df_squads_raw, df_teams_raw):
     eventos['index_evento'] = eventos['index_evento'].astype(int)
     eventos = eventos.set_index('index_evento')
     eventos = eventos[eventos['index_partido'].notna()]
-
-    eventos['minuto_evento'] = eventos['minuto_evento'].fillna('-1')
-    eventos['minuto_evento'] = eventos['minuto_evento'].astype(int)
 
     eventos['index_partido'] = eventos['index_partido'].astype(int)
 
@@ -268,8 +251,50 @@ def crear_eventos(df_register_raw, df_squads_raw, df_teams_raw):
 # =====================================================================================
 # 7. IMPUTACIONES  (paso 7)
 # =====================================================================================
-# TODO: ETAPA C: una función por técnica (media por selección, regresión, interpolación).
+def imputacion_media(df: pd.DataFrame, var: str, com: str) -> pd.DataFrame:
+    """
+    Completa los datos faltantes de la columna var de un dataframe mediante una imputación 
+    por la media de todos los datos que tenga en comúm el dato de com.
 
+    Devuelve: Un dataframe con los datos de la columna var completos
+    """
+    for data in df[com].value_counts().keys(): # hacemos las medias de los que tienen lo mismo en com
+        df.loc[df[com] == data, var] = df.loc[df[com] == data, var].fillna(df.loc[df[com] == data][var].mean())
+
+    return df
+    
+def imputacion_regresion(df: pd.DataFrame, y: str, x: str) -> pd.DataFrame:
+    """
+    Completa los datos faltantes de la columna y de un dataframe mediante una imputación
+    entrenando un modelo de regresión con los datos que compartan el mismo valor en la 
+    columna x.
+    
+    Devuelve: Un dataframe con los datos de la columna y completos.
+    """
+    df_train = df.dropna(subset=[x, y]) #quitamos los valores nulos para poder entrenar el modelo
+    model = LinearRegression().fit(
+        df_train[[x]],
+        df_train[y]
+    )
+    mask = df[y].isna()
+    df_predict = df.copy()
+    df_predict[x] = df_predict[x].fillna(df_predict[x].mean()) #rellenamos con la media porque no puede tener valores nulos x
+    df.loc[mask, y] = model.predict(df_predict.loc[mask, [x]])
+
+    return df
+
+def imputacion_interpolacion(df: pd.DataFrame, var: str) -> pd.DataFrame:
+    """
+    Completa los datos faltantes de var de un dataframe mediante una imputación por
+    interpolación local.
+    
+
+    Devuelve: Un dataframe con los datos de la columna var completos
+    """
+    df[var] = df[var].interpolate("linear")
+
+    return df
+    
 
 # =====================================================================================
 # 8. EXPORTACIÓN  (paso 8)
@@ -298,4 +323,11 @@ if __name__ == "__main__":
     jugadores = crear_jugadores(datos["teams"], datos["playerstats"], datos["squads"])
     eventos = crear_eventos(datos["register"], datos["squads"], datos["teams"])
 
+    jugadores = imputacion_media(jugadores, "valor_mercado", "seleccion_nacional")
+    jugadores.loc[jugadores["posicion"] == "portero"] = imputacion_regresion(jugadores.loc[jugadores["posicion"] == "portero"], "calificacion_media", "paradas")
+    jugadores.loc[jugadores["posicion"] == "defensa"] = imputacion_regresion(jugadores.loc[jugadores["posicion"] == "defensa"], "calificacion_media", "minutos_jugados")
+    jugadores.loc[jugadores["posicion"] == "medio"] = imputacion_regresion(jugadores.loc[jugadores["posicion"] == "medio"], "calificacion_media", "minutos_jugados")
+    jugadores.loc[jugadores["posicion"] == "delantero"] = imputacion_regresion(jugadores.loc[jugadores["posicion"] == "delantero"], "calificacion_media", "goles")
+    eventos = imputacion_interpolacion(eventos, "minuto_evento")
+    
     exportar(partidos, eventos, jugadores)
