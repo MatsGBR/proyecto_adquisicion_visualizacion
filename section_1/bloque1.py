@@ -14,6 +14,7 @@ from pathlib import Path
 import pandas as pd
 from sklearn.linear_model import LinearRegression
 import contextlib
+import re
 
 # Rutas relativas a la ubicación de este script: el repositorio debe poder
 # ejecutarse en cualquier equipo (requisito del Bloque 4).
@@ -69,10 +70,26 @@ MATCHES_COLUMNS_RENAMING = {'match_id': 'index_partido', 'date': 'fecha_partido'
 
 MATCHES_AET_MAPPING = {'Regular': 'NO', 'AET': 'SI'}
 
-DATES_REMAPPING = {'de junio de': 'june', 'de julio de': 'july', 'T19:00:00Z':''}
+MESES_EN     = r"(?:January|February|March|April|May|June|July|August|September|October|November|December)"
+MESES_EN_ABR = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)"
+MESES_ES     = r"(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|sep?tiembre|octubre|noviembre|diciembre)"
+MESES = {"jun": 6, "jul": 7}
+
+PATRONES_FECHA = {
+    "barra (dd/mm o mm/dd)": r"^(?P<n1>\d{1,2})/(?P<n2>\d{1,2})/(?P<anio>\d{4})$",   # dos números: el orden se decide después (regla jun/jul)
+    "punto dd.mm.aaaa":      r"^(?P<dia>\d{1,2})\.(?P<mes>\d{1,2})\.(?P<anio>\d{4})$",
+    "guion mm-dd-aaaa":      r"^(?P<mes>\d{1,2})-(?P<dia>\d{1,2})-(?P<anio>\d{4})$",
+    "iso aaaa-mm-ddThh":     r"^(?P<anio>\d{4})-(?P<mes>\d{2})-(?P<dia>\d{2})T",
+    "compacto aaaammdd":     r"^(?P<anio>\d{4})(?P<mes>\d{2})(?P<dia>\d{2})$",
+    "dd Month aaaa":         rf"^(?P<dia>\d{{1,2}})\s+(?P<mes>{MESES_EN})\s+(?P<anio>\d{{4}})$",
+    "Month dd, aaaa":        rf"^(?P<mes>{MESES_EN})\s+(?P<dia>\d{{1,2}})(?:st|nd|rd|th)?,\s*(?P<anio>\d{{4}})$",
+    "Mon dd aaaa":           rf"^(?P<mes>{MESES_EN_ABR})\.?\s+(?P<dia>\d{{1,2}})\s+(?P<anio>\d{{4}})$",
+    "dd-mon-aa":             rf"^(?P<dia>\d{{1,2}})-(?P<mes>{MESES_EN_ABR})-(?P<anio>\d{{2}})$",
+    "dd de mes de aaaa":     rf"^(?P<dia>\d{{1,2}})\s+de\s+(?P<mes>{MESES_ES})\s+de\s+(?P<anio>\d{{4}})$",
+}
 
 STAGES_TRANSLATION = {'Group Stage': 'fase de grupos', 'Round of 32': 'treintaidosavos', 'Round of 16': 'dieciseisavos',
-                      'Quarter-finals': 'cuartos de final', 'Semi-finals': 'semifinales', 'Third-place': 'tercer puesto',
+                      'Quarter-finals': 'cuartos de final', 'Semi-finals': 'semifinales', 'Third-place match': 'tercer puesto',
                       'Final': 'final'}
 
 SQUADS_COLUMNS = ['player_id', 'player_name', 'team_id', 'club_team', 'caps', 'position', 'market_value_eur']
@@ -133,8 +150,48 @@ def crear_mapa(df: pd.DataFrame, key, value):
             .astype({key: int})
             .drop_duplicates(subset=key)
             .set_index(key)[value])
-    
+    mapa = mapa.str.strip()
     return mapa
+
+def normalizar_fechas(serie):
+    """
+    Recibe: Serie de fechas en formatos mezclados.
+    Devuelve: Serie datetime con el mismo índice.
+    Identifica el formato de cada registro con PATRONES_FECHA (paso 6 del enunciado).
+    """
+    fechas = serie.astype(str).str.strip()
+    partes = pd.DataFrame(index=fechas.index)
+    formato = pd.Series(pd.NA, index=fechas.index, dtype="object")
+
+    for nombre, patron in PATRONES_FECHA.items():
+        extraido = fechas.str.extract(patron, flags=re.IGNORECASE)
+        encaja = extraido["anio"].notna()
+        formato.loc[encaja] = nombre
+        partes = partes.combine_first(extraido)
+
+    barra = partes["n1"].notna()
+    n2 = pd.to_numeric(partes["n2"])
+    dia_primero = barra & n2.isin([6, 7])
+    mes_primero = barra & ~n2.isin([6, 7])
+
+    partes.loc[dia_primero, "dia"] = partes.loc[dia_primero, "n1"]
+    partes.loc[dia_primero, "mes"] = partes.loc[dia_primero, "n2"]
+    partes.loc[mes_primero, "dia"] = partes.loc[mes_primero, "n2"]
+    partes.loc[mes_primero, "mes"] = partes.loc[mes_primero, "n1"]
+
+    mes_num = pd.to_numeric(partes["mes"], errors="coerce")
+    mes_txt = partes["mes"].str[:3].str.lower().map(MESES)
+    mes = mes_num.fillna(mes_txt)
+
+    anio = pd.to_numeric(partes["anio"])
+    anio = anio.where(anio >= 100, anio + 2000)   # 26 -> 2026
+    dia = pd.to_numeric(partes["dia"])
+
+    resultado = pd.to_datetime(
+        pd.DataFrame({"year": anio, "month": mes, "day": dia}),
+        errors="coerce")
+
+    return resultado
 
 # =====================================================================================
 # 4. CARGA DE DATOS
@@ -215,9 +272,11 @@ def crear_partidos(df_matches2026_raw, df_referees_raw, df_teams_raw, df_venues_
                                    .map(crear_mapa(datos['teams'], 'team_id', 'team_name')))
     partidos['seleccion_visitante'] = (partidos['seleccion_visitante']
                                        .map(crear_mapa(datos['teams'], 'team_id', 'team_name')))
+    partidos['seleccion_local'] = partidos['seleccion_local'].str.strip().str.capitalize()
+    partidos['seleccion_visitante'] = partidos['seleccion_visitante'].str.strip().str.capitalize()
 
-    # Se mapean las fechas y se escriben en el fórmate escogido <--
-    print(df_matches2026_raw['date'].unique())
+    # Se mapean las fechas y se escriben en el fórmate escogido
+    partidos['fecha_partido'] = normalizar_fechas(partidos['fecha_partido'])
 
     # Reemplazamos cada número con la fase a la que representa
     partidos['ronda'] = (partidos['ronda']
@@ -236,8 +295,6 @@ def crear_partidos(df_matches2026_raw, df_referees_raw, df_teams_raw, df_venues_
     # Prórroga
     partidos['prorroga'] = partidos['prorroga'].map(MATCHES_AET_MAPPING)
     hubo_penaltis = partidos['penalty_local'].notna() | partidos['penalty_visitante'].notna()
-    print(f"Partidos con penaltis marcados sin prórroga: "
-          f"{((partidos['prorroga'] == 'NO') & hubo_penaltis).sum()}")
     partidos['prorroga'] = partidos['prorroga'].mask(hubo_penaltis, 'SI')
     
     # Tratamos las columnas de los penalties
@@ -249,10 +306,6 @@ def crear_partidos(df_matches2026_raw, df_referees_raw, df_teams_raw, df_venues_
     partidos['penalty_visitante'] = partidos['penalty_visitante'].fillna(0)
     partidos['penalty_visitante'] = partidos['penalty_visitante'].mask(partidos['penalty_visitante'] >= 10, partidos['penalty_visitante'] / 10)
     partidos['penalty_visitante'] = partidos['penalty_visitante'].astype('int8')
-
-    # Arreglamos la columna de las selecciones
-    partidos['seleccion_local'] = partidos['seleccion_local'].str.strip().str.capitalize()
-    partidos['seleccion_visitante'] = partidos['seleccion_visitante'].str.strip().str.capitalize()
 
     return partidos
 
@@ -324,6 +377,9 @@ def crear_eventos(df_register_raw, df_squads_raw, df_teams_raw):
     df_teams_map = df_teams_map.drop_duplicates()
     eventos['seleccion_evento'] = eventos['seleccion_evento'].astype(int)
     eventos['seleccion_evento'] = eventos['seleccion_evento'].map(df_teams_map)
+
+    tiempo_imposible = eventos['minuto_evento'] < 0
+    eventos['minuto_evento'] = eventos['minuto_evento'].mask(tiempo_imposible, pd.NA).dropna()
 
     return eventos
 
