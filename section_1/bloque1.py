@@ -443,7 +443,7 @@ def exportar(partidos, eventos, jugadores):
     """
     
     partidos.to_excel(RUTA_SALIDA / "partidosWC26.xlsx")
-    jugadores.to_excel(RUTA_SALIDA / "jugadoresWC2026.xlsx")
+    jugadores.to_excel(RUTA_SALIDA / "jugadoresWC26.xlsx")
     eventos.to_excel(RUTA_SALIDA / "eventosWC26.xlsx")
 
 
