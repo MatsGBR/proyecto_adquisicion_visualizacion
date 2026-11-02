@@ -98,7 +98,149 @@ def circular_eventos(df: pd.DataFrame, seleccion: str) -> Figure:
 
     return fig
 
+def dispersion_jugadores(df: pd.DataFrame, filter: list[str], color) -> Figure:
+    """
+    Crea un gráfico de dispersión que enfrenta el valor de mercado con la calificacion
+    media de los jugadores que hayan jugado más de 180 minutos.
+    Recibe:
+        - df: los datos a representar
+        - filter: una lista de tres elementos indicando si se quiere filtrar por alguna 
+        posicion, seleccion o nº de partidos jugados.
+    Retorna:
+        - fig: figura de plotly del gráfico de disperisón.
+    """
+    #primero tenemos que quitar los jugadores que hayan jugado menos de 180 minutos y aplicar los filtros seleccionados
+    df = df[df["minutos_jugados"] >= 180]
+    if filter[0] != "Todos":
+        df = df[df["seleccion_nacional"] == filter[0]]
+    if filter[1] != "Todos":
+        df = df[df["partidos_jugados"] >= filter[1]]
+    if filter[2] != "Todos":
+        df = df[df["posicion"] == filter[2]]
 
+    #creamos la figura
+    fig = px.scatter(
+        data_frame=df,
+        x="valor_mercado",
+        y="calificacion_media",
+        color=color,
+        hover_data={"seleccion_nacional": True, "nombre_jugador": True},
+        title=f"Gráfico de dispersión de jugadores de la seleccion {filter[0]} en la posición {filter[2]} que han jugado al menos {filter[1]} partidos"
+    )
+
+    return fig
+
+def barras_top15(df: pd.DataFrame, metrica: str) -> Figure:
+    """
+    Crea un gráfico de barras de los 15 jugadores con la métrica indicada
+    más alta.
+    Recibe:
+        - df: el dataframe con los datos a representar
+        - metrica: la métrica que se quiere estudiar
+    Retorna:
+        - fig: la figura de pyplot del gráfico de barras
+    """
+    #cogemos los 15 primeros
+    df = df.sort_values(by=metrica, ascending=True).tail(15)
+
+    #creamos el gráfico
+    fig = px.bar(
+        data_frame=df,
+        orientation="h",
+        x=metrica,
+        y="nombre_jugador",
+        hover_data={"minutos_jugados": True, "goles": ("goles" in metrica), "asistencias": ("asistencias" in metrica), "tarjetas_rojas": ("tarjetas_rojas" in metrica), "tarjetas_amarillas": ("tarjetas_amarillas" in metrica)},
+        text="pos_valor_mercado",
+    )
+
+    return fig
+
+def burbujas_jugadores(df: pd.DataFrame, bubble: str, filter: list[str]) -> Figure:
+    """
+    Crea un gráfica de burbujas que relaciona minutos jugados, calificacion media y valor de mercado.
+    Es posible también filtrar por selección y posición. Además, los jugadores que han marcado, están
+    de un color distinto.
+    Recibe:
+        - df: los datos a representar.
+        - bubble: cual de lás métricas se usa para el tamaño de las burbujas.
+        - filter: Si se aplica algún filtro por selección o posición
+    Devuelve:
+        - fig: La figura de pyplot con el gráfico
+    """
+    #Aplicamos los filtros
+    if filter[0] != "Todos":
+        df = df[df["seleccion_nacional"] == filter[0]]
+    if filter[1] != "Todas":
+        df = df[df["posicion"] == filter[1]]
+
+    #definimos los ejes
+    axis = ["calificacion_media", "minutos_jugados", "valor_mercado"]
+    axis.remove(bubble)
+
+    #añadimos una columna para el color
+    df["minimo_goles"] = df["goles"] > 0
+
+    #creamos el gráfico
+    fig = px.scatter(
+        data_frame=df,
+        x=axis[0],
+        y=axis[1],
+        size=bubble,
+        color="minimo_goles",
+        hover_name="nombre_jugador",
+        hover_data={"seleccion_nacional": True, "posicion": True}
+    )
+
+    return fig
+
+# Las funciones de las métricas para el .apply 
+def goles_minuto(fila):
+    if fila["minutos_jugados"] == 0:
+        return 0
+    return fila["goles"]/fila["minutos_jugados"]
+
+def goles_asistencias_minuto(fila):
+    if fila["minutos_jugados"] == 0:
+        return 0
+    return (fila["goles"] + fila["asistencias"])/fila["minutos_jugados"]
+
+def asistencias_minuto(fila):
+    if fila["minutos_jugados"] == 0:
+        return 0
+    return fila["asistencias"]/fila["minutos_jugados"]
+
+def goles_concedidos_minuto(fila):
+    if fila["minutos_jugados"] == 0:
+        return 0
+    return fila["goles_concedidos"]/fila["minutos_jugados"]
+
+def tarjetas_amarillas_minuto(fila):
+    if fila["minutos_jugados"] == 0:
+        return 0
+    return fila["tarjetas_amarillas"]/fila["minutos_jugados"]
+
+def tarjetas_rojas_minuto(fila):
+    if fila["minutos_jugados"] == 0:
+        return 0
+    return fila["tarjetas_rojas"]/fila["minutos_jugados"]
+
+def agregado(fila): #Es una mierda y hay que mejorarlo
+    if fila["minutos_jugados"] == 0:
+        return 0
+    return (fila["goles"]*2 + fila["asistencias"]*1.5 - fila["goles_concedidos"] - fila["tarjetas_amarillas"] - fila["tarjetas_rojas"]*2)/fila["minutos_jugados"]
+
+def metricas(df: pd.DataFrame, func: list[function]):
+    """
+    Añade al df las columnas con las métricas pedidas.
+    Recibe:
+        - df: el dataframe con los datos
+        - func: la lista de funciones para calcular las métricas
+    Retorna:
+        - El df con las métricas calculadas
+    """
+    for f in func:
+        df[f.__name__] = df.apply(f, axis=1)
+    return df
 
 
 if __name__=='__main__':
@@ -114,14 +256,14 @@ if __name__=='__main__':
     )
 
     """
-    Análisis 1
+    Análisis 1. Ventanas de Partidos
     """
 
     """
     Grafico de barras de los eventos de un partido
     """
     #creamos las cajitas para seleccionar las selecciones del partido
-    opc_equipos = partidos["seleccion_local"].unique()
+    opc_equipos = list(partidos["seleccion_local"].unique())
     select_local = st.selectbox("Selecciona la selección local: ", options=opc_equipos)
     select_visit = st.selectbox("Selecciona la selección visitante: ", options=opc_equipos)
     
@@ -149,8 +291,8 @@ if __name__=='__main__':
     round_map = partidos["ronda"]
 
     #Creamos las cajitas para seleccionar evento y fase
-    opc_rondas = list(partidos["ronda"].unique()) + ["Todas"]
-    opc_eventos = list(eventos["tipo_evento"].unique()) + ["Todos"]
+    opc_rondas = ["Todas"] + list(partidos["ronda"].unique())
+    opc_eventos = ["Todos"] + list(eventos["tipo_evento"].unique())
     select_round = st.selectbox("Selecciona una ronda del mundial: ", options=opc_rondas)
     select_event = st.selectbox("Selecciona un tipo de evento: ", options=opc_eventos)
 
@@ -167,7 +309,7 @@ if __name__=='__main__':
     Gráfico circular que muestra la distribución de todos los eventos asociados a una selección
     """
     #Creamos la cajita para seleccionar la selección
-    selec_team = st.selectbox("Selecciona una selección del mundial: ", options=opc_equipos)
+    selec_team = st.selectbox("Seleccione una selección del mundial: ", options=opc_equipos)
 
     #Creamos y mostramos la figura
     fig3 = circular_eventos(eventos, selec_team)
@@ -178,3 +320,65 @@ if __name__=='__main__':
         on_select="rerun",
     )
 
+
+    """
+    Análisis 2. Rendimiento de jugadores clave
+    """
+    """
+    Gráfico de Dispersión valor de mercado vs calificación media
+    """
+    #creamos las cajitas y el slider para los filtros y el color
+    opc_posicion = ["Todos"] + list(jugadores["posicion"].unique())
+    filtros = [
+        st.selectbox("Selección del mundial: ", options=["Todos"] + opc_equipos),
+        st.slider("Mínimos partidos jugados: ", min_value=0, max_value=max(jugadores["partidos_jugados"])),
+        st.selectbox("Posición: ", options=opc_posicion)
+    ]
+    color = st.selectbox("Color: ", options=jugadores.columns[1:])
+
+    #creamos y mostramos la figura
+    fig4 = dispersion_jugadores(jugadores, filtros, color)
+    st.plotly_chart(
+        fig4,
+        width="stretch",
+        key="Grafico de dispersion de jugadores",
+        on_select="rerun"
+    )
+
+    """
+    Gráfico de barras de los top15 y métricas
+    """
+    #calculamos las méticas
+    func = [goles_minuto, goles_asistencias_minuto, asistencias_minuto, goles_concedidos_minuto, tarjetas_amarillas_minuto, tarjetas_rojas_minuto, agregado]
+    jugadores_metricas = metricas(jugadores, func)
+    jugadores_metricas['pos_valor_mercado'] = jugadores_metricas['valor_mercado'].rank(ascending=False, method='min')
+
+    #añadimos la manera de decidir que métrica se representa
+    metrica = st.selectbox("Métrica a comparar: ", options=jugadores_metricas.columns[5:])
+
+    #creamos y mostramos la figura
+    fig5 = barras_top15(jugadores_metricas, metrica)
+    st.plotly_chart(
+        fig5,
+        width="stretch",
+        key="Grafico de barras del top 15",
+        on_select="rerun",
+    )
+    """
+    Gráfico de burbujas que relaciona minutos jugados, calificación media y valor de mercado
+    """
+    #creamos las cajitas para seleccionar
+    bubble = st.selectbox("Tamaño de las burbújas: ", options=["valor_mercado", "calificacion_media", "minutos_jugados"])
+    filtro = [
+        st.selectbox("Seleccion: ", options=["Todos"] + opc_equipos), 
+        st.selectbox("Posicion", options=["Todas"] + opc_posicion)
+        ]
+
+    #creamos y mostramos la figura
+    fig6 = burbujas_jugadores(jugadores, bubble, filtro)
+    st.plotly_chart(
+        fig6,
+        width="stretch",
+        key="Grafico de burbujas jugadores",
+        on_select="rerun",
+    )
