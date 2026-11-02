@@ -193,6 +193,104 @@ def burbujas_jugadores(df: pd.DataFrame, bubble: str, filter: list[str]) -> Figu
 
     return fig
 
+def cajas_tarjetas(df_partidos: pd.DataFrame, df_eventos: pd.DataFrame) -> Figure:
+    """
+    Crea un diagrama de cajas que muestra la distribución del número de tarjetas por partido
+    agrupado por ronda del mundial.
+    Recibe:
+        - df_partidos: dataframe con los datos de los partidos a representar.
+        - df_eventos: dataframe con los datos de las tarjetas sacados.
+    Retorna:
+        - fig: la figura de plotly con el gráfico.
+    """
+    #primero sumamos la cantidad de tarjetas
+    df_partidos["suma_tarjetas"] = [
+        len(df_eventos[(df_eventos["index_partido"] == i) & (df_eventos["tipo_evento"] == "Red Card")]) + #filtra las tarjetas rojas de un partido
+        len(df_eventos[(df_eventos["index_partido"] == i) & (df_eventos["tipo_evento"] == "Yellow Card")]) #filtra las tarjetas amarillas de un partido
+        for i in df_partidos["index_partido"] #recorre todos los partidos
+        ]
+
+    #Creamos el gráfico
+    fig = px.box(
+        df_partidos,
+        x="ronda",
+        y="suma_tarjetas",
+        color="ronda",
+        points="all",
+        notched=True,
+        title="Diagrama de cajas de las tarjetas rojas",
+        hover_data={"seleccion_local": True, "seleccion_visitante": True}
+    )
+
+    return fig
+
+def dispersion_arbitros(df_partidos: pd.DataFrame, df_eventos: pd.DataFrame, filtro: list[str]) -> Figure:
+    """
+    Define un “Índice de Invervención Arbitral". Y crea un gráfico de dispersión que representa 
+    para cada árbitro (eje Y) el valor en sus partidos arbitrados (eje X) y la media del índice. 
+    """
+    #aplicamos los filtros primero
+    if filtro[0] != "Todas":
+        df_partidos = df_partidos[(df_partidos["seleccion_local"] == filtro[0]) | (df_partidos["seleccion_visitante"] == filtro[0])]
+    if filtro[1] != "Todas":
+        df_partidos = df_partidos[df_partidos["ronda"] == filtro[1]]
+
+    #Pesos del índice
+    pesos_eventos = {
+        "Yellow Card": 1.0,
+        "Red Card": 3.0,
+        "VAR Review": 1.0,
+        "Goal": 0.2
+    }
+
+    #Calcular el índice por partido
+    df_eventos_filtrado = df_eventos[df_eventos["tipo_evento"].isin(pesos_eventos)].copy()
+    df_eventos_filtrado["puntos"] = df_eventos_filtrado["tipo_evento"].map(pesos_eventos)
+
+    puntos_por_partido = df_eventos_filtrado.groupby("index_partido")["puntos"].sum()
+    df_partidos["indice_intervencion"] = df_partidos["index_partido"].map(puntos_por_partido).fillna(0)
+
+    #Preparar el DataFrame de partidos individuales
+    df_matches = df_partidos[["arbitro_partido", "indice_intervencion", "index_partido"]].rename(
+        columns={"indice_intervencion": "indice"}
+    )
+    df_matches["tipo"] = "Partido Individual"
+
+    #Preparar el DataFrame de medias por árbitro
+    df_medias = (
+        df_partidos.groupby("arbitro_partido")["indice_intervencion"]
+        .mean()
+        .reset_index()
+        .rename(columns={"indice_intervencion": "indice"})
+    )
+    df_medias["index_partido"] = "Media"
+    df_medias["tipo"] = "Media del Árbitro"
+
+    #Combinar ambos DataFrames para Plotly Express
+    df_combinado = pd.concat([df_matches, df_medias], ignore_index=True)
+
+    #Obtener el orden del eje Y basado en la media de cada árbitro
+    orden_arbitros = df_medias.sort_values(by="indice")["arbitro_partido"].tolist()
+
+    #Crear el gráfico con Plotly Express
+    fig = px.scatter(
+        df_combinado,
+        x="indice",
+        y="arbitro_partido",
+        color="tipo",
+        symbol="tipo",
+        category_orders={"arbitro": orden_arbitros}, # Ordena el eje Y por la media
+        hover_data={"index_partido": True, "tipo": False},
+        labels={
+            "indice": "Índice de Intervención Arbitral",
+            "arbitro": "Árbitro",
+            "tipo": "Leyenda"
+        },
+        title="Índice de Intervención Arbitral: Partidos vs. Media por Árbitro"
+    )
+
+    return fig
+
 # Las funciones de las métricas para el .apply 
 def goles_minuto(fila):
     if fila["minutos_jugados"] == 0:
@@ -381,4 +479,33 @@ if __name__=='__main__':
         width="stretch",
         key="Grafico de burbujas jugadores",
         on_select="rerun",
+    )
+    """
+    Análisis 3. Impacto Arbitral
+    """
+    """
+    Gráfico de cajas de la suma de las tarjetas (rojas cuentan doble) por partido asociados por ronda
+    """
+    #creamos y mostramos la figura
+    fig7 = cajas_tarjetas(partidos, eventos)
+    st.plotly_chart(
+        fig7,
+        width="stretch",
+        key="Grafico de cajas de tarjetas",
+        on_select="rerun",
+    )
+    """
+    Gráfico del índice arbritral
+    """
+    #creamos las cajitas para elegir filtros
+    filtro = [
+        st.selectbox("Seleccion: ", options=["Todas"] + opc_equipos),
+        st.selectbox("Ronda: ", options=["Todas"] + opc_rondas)
+    ]
+    #creamos y mostramos la figura
+    fig8 = dispersion_arbitros(partidos, eventos, filtro)
+    st.plotly_chart(
+        fig8,
+        width="stretch",
+        key="Grafico del índice arbitral"
     )
