@@ -340,19 +340,8 @@ def metricas(df: pd.DataFrame, func: list[function]):
         df[f.__name__] = df.apply(f, axis=1)
     return df
 
-
-if __name__=='__main__':
-    #cargamos los dataframes creados en el bloque anterior
-    partidos = pd.read_excel(r'datasets_preparados/partidosWC26.xlsx')
-    jugadores = pd.read_excel(r'datasets_preparados/jugadoresWC26.xlsx')
-    eventos = pd.read_excel(r'datasets_preparados/eventosWC26.xlsx')
-
-    #Preparamos la página web de streamlit
-    st.set_page_config(
-        page_title="Análisis mundial",
-        layout="wide"
-    )
-
+def analisis1():
+    st.title("Analisis 1")
     """
     Análisis 1. Ventanas de Partidos
     """
@@ -418,7 +407,9 @@ if __name__=='__main__':
         on_select="rerun",
     )
 
-
+def analisis2():
+    st.title("Analisis 2")
+    
     """
     Análisis 2. Rendimiento de jugadores clave
     """
@@ -426,6 +417,7 @@ if __name__=='__main__':
     Gráfico de Dispersión valor de mercado vs calificación media
     """
     #creamos las cajitas y el slider para los filtros y el color
+    opc_equipos = list(partidos["seleccion_local"].unique())
     opc_posicion = ["Todos"] + list(jugadores["posicion"].unique())
     filtros = [
         st.selectbox("Selección del mundial: ", options=["Todos"] + opc_equipos),
@@ -480,6 +472,9 @@ if __name__=='__main__':
         key="Grafico de burbujas jugadores",
         on_select="rerun",
     )
+
+def analisis3():
+    st.title("Analisis 3")
     """
     Análisis 3. Impacto Arbitral
     """
@@ -498,6 +493,8 @@ if __name__=='__main__':
     Gráfico del índice arbritral
     """
     #creamos las cajitas para elegir filtros
+    opc_equipos = list(partidos["seleccion_local"].unique())
+    opc_rondas = ["Todas"] + list(partidos["ronda"].unique())
     filtro = [
         st.selectbox("Seleccion: ", options=["Todas"] + opc_equipos),
         st.selectbox("Ronda: ", options=["Todas"] + opc_rondas)
@@ -509,3 +506,26 @@ if __name__=='__main__':
         width="stretch",
         key="Grafico del índice arbitral"
     )
+
+if __name__=='__main__':
+    #cargamos los dataframes creados en el bloque anterior
+    partidos = pd.read_excel(r'datasets_preparados/partidosWC26.xlsx')
+    jugadores = pd.read_excel(r'datasets_preparados/jugadoresWC26.xlsx')
+    eventos = pd.read_excel(r'datasets_preparados/eventosWC26.xlsx')
+
+    #Preparamos la página web de streamlit
+    st.set_page_config(
+        page_title="Análisis mundial",
+        layout="wide"
+    )
+
+    #creamos las páginas de streamlit
+    analisis_1 = st.Page(analisis1, title="Análisis 1", default=True)
+    analisis_2 = st.Page(analisis2, title="Análisis 2")
+    analisis_3 = st.Page(analisis3, title="Análisis 3")
+
+    #creamos el menú de navegación
+    pg = st.navigation({"Análisis": [analisis_1, analisis_2, analisis_3]})
+
+    #runeamos la página
+    pg.run()
