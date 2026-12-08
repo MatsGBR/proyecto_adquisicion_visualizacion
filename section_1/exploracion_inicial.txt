@@ -1,0 +1,3777 @@
+********** EXPLORACIÓN INICIAL DE DF_MATCHES2026 **********
+
+
+# - - - - - .INFO() - - - - - #
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 110 entries, 0 to 109
+Data columns (total 19 columns):
+ #   Column                  Non-Null Count  Dtype  
+---  ------                  --------------  -----  
+ 0   match_id                110 non-null    int64  
+ 1   date                    110 non-null    object 
+ 2   kickoff_time_utc        110 non-null    object 
+ 3   stage_id                110 non-null    int64  
+ 4   venue_id                110 non-null    int64  
+ 5   home_team_id            110 non-null    int64  
+ 6   away_team_id            110 non-null    int64  
+ 7   home_score              110 non-null    int64  
+ 8   away_score              110 non-null    int64  
+ 9   home_penalty_score      4 non-null      float64
+ 10  away_penalty_score      4 non-null      float64
+ 11  status                  110 non-null    object 
+ 12  result_type             110 non-null    object 
+ 13  home_xg                 110 non-null    int64  
+ 14  away_xg                 110 non-null    int64  
+ 15  referee_id              109 non-null    float64
+ 16  player_of_the_match_id  110 non-null    int64  
+ 17  capacidad_estadio_pct   100 non-null    float64
+ 18  clima                   93 non-null     object 
+dtypes: float64(4), int64(10), object(5)
+memory usage: 16.5+ KB
+
+
+# - - - - - .NUNIQUE() - - - - - #
+match_id                  104
+date                       96
+kickoff_time_utc           21
+stage_id                    7
+venue_id                   16
+home_team_id               48
+away_team_id               48
+home_score                  8
+away_score                  7
+home_penalty_score          4
+away_penalty_score          3
+status                      1
+result_type                 3
+home_xg                    81
+away_xg                    75
+referee_id                 44
+player_of_the_match_id     81
+capacidad_estadio_pct      87
+clima                       7
+dtype: int64
+
+
+# - - - - - .VALUE_COUNTS() - - - - - #
+>> MATCH_ID <<
+match_id
+35    2
+20    2
+11    2
+33    2
+10    2
+60    2
+3     1
+1     1
+8     1
+7     1
+6     1
+5     1
+4     1
+14    1
+13    1
+9     1
+16    1
+17    1
+18    1
+19    1
+Name: count, dtype: int64
+
+>> DATE <<
+date
+27/06/2026              3
+11/06/2026              2
+20260614                2
+15/06/2026              2
+20260620                2
+20.06.2026              2
+18/06/2026              2
+Jun 14 2026             2
+24/06/2026              2
+26 de junio de 2026     2
+21/06/2026              2
+29/06/2026              2
+2026-06-16T19:00:00Z    2
+14.06.2026              1
+13/06/2026              1
+2026-06-13T19:00:00Z    1
+16-jun-26               1
+June 16, 2026           1
+15 June 2026            1
+06-15-2026              1
+Name: count, dtype: int64
+
+>> KICKOFF_TIME_UTC <<
+kickoff_time_utc
+18:00:00    24
+21:00:00    15
+22:00:00    15
+23:59:00    12
+15:00:00    12
+20:00:00     6
+23:00:00     5
+19:00:00     4
+1:00:00      3
+7:00:00      2
+0:00:00      2
+2:30:00      1
+12:00:00     1
+6:00:00      1
+2:00:00      1
+3:00:00      1
+5:00:00      1
+9:00:00      1
+4:00:00      1
+7:30:00      1
+Name: count, dtype: int64
+
+>> STAGE_ID <<
+stage_id
+1    78
+2    16
+3     8
+4     4
+5     2
+6     1
+7     1
+Name: count, dtype: int64
+
+>> VENUE_ID <<
+venue_id
+2     9
+10    9
+13    9
+15    9
+3     8
+4     8
+16    8
+14    7
+12    7
+11    7
+9     7
+1     6
+8     5
+6     5
+5     4
+7     2
+Name: count, dtype: int64
+
+>> HOME_TEAM_ID <<
+home_team_id
+33    6
+29    5
+37    5
+21    5
+9     4
+17    4
+1     4
+13    4
+41    4
+45    4
+8     4
+36    3
+25    3
+44    3
+19    3
+5     3
+2     2
+14    2
+22    2
+48    2
+Name: count, dtype: int64
+
+>> AWAY_TEAM_ID <<
+away_team_id
+10    5
+23    5
+26    4
+22    4
+45    4
+30    3
+20    3
+14    3
+36    3
+19    3
+42    3
+46    3
+34    3
+38    3
+6     3
+47    3
+39    3
+29    3
+37    3
+25    3
+Name: count, dtype: int64
+
+>> HOME_SCORE <<
+home_score
+1    34
+2    23
+0    23
+3    17
+4     6
+5     5
+7     1
+6     1
+Name: count, dtype: int64
+
+>> AWAY_SCORE <<
+away_score
+1    43
+0    33
+2    19
+3     9
+4     4
+5     1
+6     1
+Name: count, dtype: int64
+
+>> HOME_PENALTY_SCORE <<
+home_penalty_score
+NaN     106
+20.0      2
+30.0      1
+40.0      1
+Name: count, dtype: int64
+
+>> AWAY_PENALTY_SCORE <<
+away_penalty_score
+NaN     106
+40.0      2
+30.0      2
+Name: count, dtype: int64
+
+>> STATUS <<
+status
+Completed    110
+Name: count, dtype: int64
+
+>> RESULT_TYPE <<
+result_type
+Regular      101
+AET            5
+Penalties      4
+Name: count, dtype: int64
+
+>> HOME_XG <<
+home_xg
+162    6
+11     3
+195    3
+112    3
+13     3
+42     3
+148    2
+85     2
+145    2
+345    2
+198    2
+235    2
+185    2
+178    2
+188    2
+78     2
+135    2
+55     2
+115    2
+3      2
+Name: count, dtype: int64
+
+>> AWAY_XG <<
+away_xg
+88     6
+95     5
+112    3
+72     3
+73     3
+215    3
+42     3
+105    2
+11     2
+182    2
+154    2
+135    2
+148    2
+25     2
+139    2
+9      2
+32     2
+58     2
+12     2
+18     2
+Name: count, dtype: int64
+
+>> REFEREE_ID <<
+referee_id
+8.0     6
+21.0    5
+31.0    5
+25.0    4
+2.0     4
+23.0    4
+39.0    4
+17.0    4
+24.0    3
+11.0    3
+15.0    3
+42.0    3
+13.0    3
+22.0    3
+18.0    3
+38.0    3
+26.0    3
+6.0     3
+4.0     3
+30.0    3
+Name: count, dtype: int64
+
+>> PLAYER_OF_THE_MATCH_ID <<
+player_of_the_match_id
+946     6
+1154    3
+842     3
+919     3
+755     3
+16      2
+332     2
+524     2
+215     2
+1023    2
+531     2
+191     2
+442     2
+699     2
+479     2
+749     2
+660     2
+557     2
+350     2
+1047    2
+Name: count, dtype: int64
+
+>> CAPACIDAD_ESTADIO_PCT <<
+capacidad_estadio_pct
+ NaN      10
+ 130.5     3
+-15.0      2
+ 87.2      2
+ 78.1      2
+ 80.0      2
+ 61.0      2
+ 77.1      2
+ 91.9      2
+ 76.6      2
+ 80.9      2
+ 74.9      2
+ 78.4      2
+ 74.6      2
+ 70.7      1
+ 68.5      1
+ 62.9      1
+ 81.5      1
+ 88.9      1
+ 91.2      1
+Name: count, dtype: int64
+
+>> CLIMA <<
+clima
+Nublado      23
+NaN          17
+lluvia       17
+soleado      16
+Soleado      16
+Lluvia       15
+DESPEJADO     6
+Name: count, dtype: int64
+
+# - - - - - .DESCRIBE() - - - - - #
+         match_id    stage_id  ...  player_of_the_match_id  capacidad_estadio_pct
+count  110.000000  110.000000  ...              110.000000              100.00000
+mean    51.172727    1.572727  ...              631.463636               79.31400
+std     30.116550    1.137026  ...              351.361877               19.06886
+min      1.000000    1.000000  ...                7.000000              -15.00000
+25%     25.250000    1.000000  ...              333.750000               72.22500
+50%     50.500000    1.000000  ...              659.000000               78.80000
+75%     76.750000    2.000000  ...              945.750000               89.07500
+max    104.000000    7.000000  ...             1207.000000              130.50000
+
+[8 rows x 14 columns]
+
+
+********** EXPLORACIÓN INICIAL DE DF_REFEREES **********
+
+
+# - - - - - .INFO() - - - - - #
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 49 entries, 0 to 48
+Data columns (total 5 columns):
+ #   Column              Non-Null Count  Dtype 
+---  ------              --------------  ----- 
+ 0   referee_id          49 non-null     int64 
+ 1   name                49 non-null     object
+ 2   country             49 non-null     object
+ 3   avg_cards_per_game  49 non-null     int64 
+ 4   referee_id.1        49 non-null     int64 
+dtypes: int64(3), object(2)
+memory usage: 2.0+ KB
+
+
+# - - - - - .NUNIQUE() - - - - - #
+referee_id            43
+name                  43
+country               23
+avg_cards_per_game    20
+referee_id.1          43
+dtype: int64
+
+
+# - - - - - .VALUE_COUNTS() - - - - - #
+>> REFEREE_ID <<
+referee_id
+2     2
+7     2
+24    2
+33    2
+40    2
+26    2
+6     1
+3     1
+4     1
+5     1
+1     1
+11    1
+10    1
+9     1
+8     1
+16    1
+17    1
+12    1
+13    1
+19    1
+Name: count, dtype: int64
+
+>> NAME <<
+name
+Adham Makhadmeh             2
+César Arturo Ramos          2
+Jalal Jayed                 2
+Omar Al Ali                 2
+Szymon Marciniak            2
+João Pinheiro               2
+Anthony Taylor              1
+Alejandro José Hernández    1
+Alireza Faghani             1
+Amin Omar                   1
+Abdulrahman Al-Jassim       1
+Danny Makkelie              1
+Dahane Beida                1
+Cristián Garay              1
+Clément Turpin              1
+Felix Zwayer                1
+François Letexier           1
+Darío Herrera               1
+Drew Fischer                1
+Gustavo Tejera              1
+Name: count, dtype: int64
+
+>> COUNTRY <<
+country
+Argentina      7
+Norway         4
+Italy          3
+Brazil         3
+Morocco        3
+China          2
+Jordan         2
+Honduras       2
+Sweden         2
+Portugal       2
+Uruguay        2
+Australia      2
+Japan          2
+Slovenia       2
+England        2
+Mexico         2
+Algeria        1
+Canada         1
+El Salvador    1
+Venezuela      1
+Name: count, dtype: int64
+
+>> AVG_CARDS_PER_GAME <<
+avg_cards_per_game
+41    7
+42    5
+54    4
+29    4
+46    3
+48    3
+50    3
+51    3
+47    2
+55    2
+31    2
+40    2
+34    2
+33    1
+39    1
+37    1
+45    1
+49    1
+36    1
+38    1
+Name: count, dtype: int64
+
+>> REFEREE_ID.1 <<
+referee_id.1
+2     2
+7     2
+24    2
+33    2
+40    2
+26    2
+6     1
+3     1
+4     1
+5     1
+1     1
+11    1
+10    1
+9     1
+8     1
+16    1
+17    1
+12    1
+13    1
+19    1
+Name: count, dtype: int64
+
+# - - - - - .DESCRIBE() - - - - - #
+       referee_id  avg_cards_per_game  referee_id.1
+count   49.000000           49.000000     49.000000
+mean    22.000000           42.959184     22.000000
+std     12.675436            7.632057     12.675436
+min      1.000000           29.000000      1.000000
+25%     11.000000           39.000000     11.000000
+50%     23.000000           42.000000     23.000000
+75%     33.000000           49.000000     33.000000
+max     43.000000           55.000000     43.000000
+
+
+********** EXPLORACIÓN INICIAL DE DF_TEAMS **********
+
+
+# - - - - - .INFO() - - - - - #
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 63 entries, 0 to 62
+Data columns (total 8 columns):
+ #   Column                       Non-Null Count  Dtype  
+---  ------                       --------------  -----  
+ 0   team_id                      56 non-null     float64
+ 1   team_name                    63 non-null     object 
+ 2   fifa_code                    56 non-null     object 
+ 3   group_letter                 58 non-null     object 
+ 4   confederation                56 non-null     object 
+ 5   fifa_ranking_pre_tournament  54 non-null     object 
+ 6   elo_rating                   53 non-null     object 
+ 7   manager_name                 55 non-null     object 
+dtypes: float64(1), object(7)
+memory usage: 4.1+ KB
+
+
+# - - - - - .NUNIQUE() - - - - - #
+team_id                        49
+team_name                      55
+fifa_code                      49
+group_letter                   17
+confederation                  12
+fifa_ranking_pre_tournament    46
+elo_rating                     48
+manager_name                   47
+dtype: int64
+
+
+# - - - - - .VALUE_COUNTS() - - - - - #
+>> TEAM_ID <<
+team_id
+NaN     7
+9.0     2
+4.0     2
+5.0     2
+6.0     2
+23.0    2
+28.0    2
+24.0    2
+3.0     2
+10.0    1
+11.0    1
+12.0    1
+13.0    1
+1.0     1
+2.0     1
+7.0     1
+8.0     1
+17.0    1
+16.0    1
+15.0    1
+Name: count, dtype: int64
+
+>> TEAM_NAME <<
+team_name
+South Korea               2
+Canada                    2
+Czechia                   2
+Bosnia and Herzegovina    2
+Brazil                    2
+Sweden                    2
+Tunisia                   2
+New Zealand               2
+South Africa              1
+Qatar                     1
+Switzerland               1
+Scotland                  1
+USA                       1
+Morocco                   1
+Haiti                     1
+Australia                 1
+Türkiye                   1
+Curaçao                   1
+Germany                   1
+Côte d'Ivoire             1
+Name: count, dtype: int64
+
+>> FIFA_CODE <<
+fifa_code
+NaN    7
+BRA    2
+CZE    2
+CAN    2
+BIH    2
+SWE    2
+NZL    2
+TUN    2
+KOR    2
+MAR    1
+HAI    1
+SCO    1
+USA    1
+MEX    1
+RSA    1
+QAT    1
+SUI    1
+GER    1
+TUR    1
+AUS    1
+Name: count, dtype: int64
+
+>> GROUP_LETTER <<
+group_letter
+B        7
+A        6
+G        5
+NaN      5
+F        5
+H        5
+C        4
+J        4
+I        4
+K        4
+E        3
+D        3
+L        3
+0        2
+AA       1
+Z        1
+FINAL    1
+Name: count, dtype: int64
+
+>> CONFEDERATION <<
+confederation
+UEFA         20
+AFC           9
+CAF           8
+NaN           7
+CONMEBOL      7
+CONCACAF      5
+OFC           2
+UNKNOWN       1
+ CONMEBOL     1
+NARNIA        1
+uefa          1
+EUROPA        1
+Name: count, dtype: int64
+
+>> FIFA_RANKING_PRE_TOURNAMENT <<
+fifa_ranking_pre_tournament
+NaN    9
+85     3
+33     2
+64     2
+40     2
+22     2
+999    2
+25     2
+6      2
+7      1
+14     1
+56     1
+19     1
+60     1
+ABC    1
+17     1
+39     1
+83     1
+38     1
+26     1
+Name: count, dtype: int64
+
+>> ELO_RATING <<
+elo_rating
+NaN       10
+1800       2
+1645       2
+ 2500      2
+2030       2
+1815       2
+1710       2
+1810       1
+1860       1
+1920       1
+1530       1
+1720       1
+1850       1
+1725       1
+1600       1
+1620       1
+1780       1
+1790       1
+1970       1
+1520       1
+Name: count, dtype: int64
+
+>> MANAGER_NAME <<
+manager_name
+NaN                    8
+Miroslav Koubek        2
+Hong Myung-bo          2
+Jesse Marsch           2
+Sergej Barbarez        2
+Carlo Ancelotti        2
+Jon Dahl Tomasson      2
+Club Manager           2
+Darren Bazeley         2
+Hervé Renard           2
+Steve Clarke           1
+Javier Aguirre         1
+Walid Regragui         1
+Sébastien Migné        1
+Hugo Broos             1
+Vincenzo Montella      1
+Tony Popovic           1
+Gustavo Alfaro         1
+Mauricio Pochettino    1
+12345                  1
+Name: count, dtype: int64
+
+# - - - - - .DESCRIBE() - - - - - #
+         team_id
+count  56.000000
+mean   22.821429
+std    14.086883
+min     1.000000
+25%     9.750000
+50%    23.000000
+75%    34.250000
+max    48.000000
+
+
+********** EXPLORACIÓN INICIAL DE DF_VENUES **********
+
+
+# - - - - - .INFO() - - - - - #
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 19 entries, 0 to 18
+Data columns (total 8 columns):
+ #   Column              Non-Null Count  Dtype  
+---  ------              --------------  -----  
+ 0   venue_id            19 non-null     int64  
+ 1   stadium_name        19 non-null     object 
+ 2   city                19 non-null     object 
+ 3   country             19 non-null     object 
+ 4   capacity            19 non-null     int64  
+ 5   elevation_meters    18 non-null     float64
+ 6   fecha_inauguracion  15 non-null     object 
+ 7   superficie_cesped   15 non-null     object 
+dtypes: float64(1), int64(2), object(5)
+memory usage: 1.3+ KB
+
+
+# - - - - - .NUNIQUE() - - - - - #
+venue_id              16
+stadium_name          16
+city                  16
+country                4
+capacity              16
+elevation_meters      15
+fecha_inauguracion    14
+superficie_cesped      6
+dtype: int64
+
+
+# - - - - - .VALUE_COUNTS() - - - - - #
+>> VENUE_ID <<
+venue_id
+1     2
+6     2
+10    2
+3     1
+4     1
+5     1
+7     1
+2     1
+8     1
+9     1
+11    1
+12    1
+13    1
+14    1
+15    1
+16    1
+Name: count, dtype: int64
+
+>> STADIUM_NAME <<
+stadium_name
+Mexico City Stadium (Estadio Azteca)               2
+Toronto Stadium (BMO Field)                        2
+Boston Stadium (Gillette Stadium)                  2
+Los Angeles Stadium (SoFi Stadium)                 1
+Dallas Stadium (AT&T Stadium)                      1
+Vancouver Stadium (BC Place)                       1
+Guadalajara Stadium (Estadio Akron)                1
+New York New Jersey Stadium (MetLife Stadium)      1
+Monterrey Stadium (Estadio BBVA)                   1
+Atlanta Stadium (Mercedes-Benz Stadium)            1
+Houston Stadium (NRG Stadium)                      1
+Kansas City Stadium (Arrowhead Stadium)            1
+Miami Stadium (Hard Rock Stadium)                  1
+Philadelphia Stadium (Lincoln Financial Field)     1
+San Francisco Bay Area Stadium (Levi's Stadium)    1
+Seattle Stadium (Lumen Field)                      1
+Name: count, dtype: int64
+
+>> CITY <<
+city
+Mexico City        2
+Toronto            2
+Foxborough         2
+Inglewood          1
+Arlington          1
+Vancouver          1
+Zapopan            1
+East Rutherford    1
+Guadalupe          1
+Atlanta            1
+Houston            1
+Kansas City        1
+Miami Gardens      1
+Philadelphia       1
+Santa Clara        1
+Seattle            1
+Name: count, dtype: int64
+
+>> COUNTRY <<
+country
+USA    11
+MEX     4
+CAN     3
+usa     1
+Name: count, dtype: int64
+
+>> CAPACITY <<
+capacity
+ 80824     2
+-1         2
+ 500000    2
+ 70240     1
+ 80000     1
+ 54500     1
+ 48070     1
+ 82500     1
+ 53500     1
+ 71000     1
+ 72220     1
+ 76416     1
+ 64767     1
+ 69796     1
+ 68500     1
+ 69000     1
+Name: count, dtype: int64
+
+>> ELEVATION_METERS <<
+elevation_meters
+2200.0    2
+76.0      2
+87.0      2
+3.0       2
+184.0     1
+30.0      1
+7.0       1
+1566.0    1
+9.0       1
+318.0     1
+NaN       1
+14.0      1
+264.0     1
+2.0       1
+8.0       1
+Name: count, dtype: int64
+
+>> FECHA_INAUGURACION <<
+fecha_inauguracion
+NaN           4
+1966          2
+14/05/1993    2
+2010-08-01    1
+1987          1
+2020          1
+1998          1
+circa 1970    1
+2003          1
+1979          1
+2016-09-10    1
+1962          1
+2009          1
+1980          1
+Name: count, dtype: int64
+
+>> SUPERFICIE_CESPED <<
+superficie_cesped
+Híbrido       4
+NaN           4
+Natural       4
+natural       4
+HIBRIDO       2
+Artificial    1
+Name: count, dtype: int64
+
+# - - - - - .DESCRIBE() - - - - - #
+        venue_id       capacity  elevation_meters
+count  19.000000      19.000000         18.000000
+mean    8.052632  107481.842105        396.333333
+std     4.719624  140330.803332        749.022579
+min     1.000000      -1.000000          2.000000
+25%     4.500000   59633.500000          8.250000
+50%     8.000000   70240.000000         76.000000
+75%    11.500000   80412.000000        244.000000
+max    16.000000  500000.000000       2200.000000
+
+
+********** EXPLORACIÓN INICIAL DE DF_PLAYERSTATS **********
+
+
+# - - - - - .INFO() - - - - - #
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 1248 entries, 0 to 1247
+Data columns (total 20 columns):
+ #   Column           Non-Null Count  Dtype  
+---  ------           --------------  -----  
+ 0   player_id        1248 non-null   int64  
+ 1   player_name      1248 non-null   object 
+ 2   team_id          1248 non-null   int64  
+ 3   position         1248 non-null   object 
+ 4   matches_played   1248 non-null   int64  
+ 5   matches_started  1248 non-null   int64  
+ 6   minutes_played   1248 non-null   int64  
+ 7   goals            1035 non-null   float64
+ 8   assists          1035 non-null   float64
+ 9   shots            928 non-null    float64
+ 10  shots_on_target  0 non-null      float64
+ 11  yellow_cards     1035 non-null   float64
+ 12  red_cards        1035 non-null   float64
+ 13  penalty_goals    1248 non-null   int64  
+ 14  own_goals        1248 non-null   int64  
+ 15  clean_sheets     145 non-null    float64
+ 16  saves            145 non-null    float64
+ 17  goals_conceded   145 non-null    float64
+ 18  Unnamed: 18      0 non-null      float64
+ 19  average_rating   928 non-null    float64
+dtypes: float64(11), int64(7), object(2)
+memory usage: 195.1+ KB
+
+
+# - - - - - .NUNIQUE() - - - - - #
+player_id          1248
+player_name        1247
+team_id              48
+position              4
+matches_played        9
+matches_started       9
+minutes_played      382
+goals                11
+assists               7
+shots                25
+shots_on_target       1
+yellow_cards          5
+red_cards             3
+penalty_goals         3
+own_goals             3
+clean_sheets          6
+saves                23
+goals_conceded       12
+Unnamed: 18           1
+average_rating      149
+dtype: int64
+
+
+# - - - - - .VALUE_COUNTS() - - - - - #
+>> PLAYER_ID <<
+player_id
+1209    1
+1210    1
+1211    1
+1212    1
+1213    1
+1214    1
+1215    1
+1216    1
+1201    1
+1202    1
+1203    1
+1204    1
+1205    1
+1206    1
+1207    1
+1208    1
+1193    1
+1194    1
+1195    1
+1196    1
+Name: count, dtype: int64
+
+>> PLAYER_NAME <<
+player_name
+Ali Ahmed                   2
+Obed GomŽz Vargas           1
+Gilberto Rafael Mora        1
+Mateo Chavez                1
+CŽsar Saœl Huerta           1
+Guillermo Martinez          1
+Jesœs Daniel Gallardo       1
+Luis Gerardo Chavez         1
+Roberto Carlos Alvarado     1
+Brian Gutierrez             1
+Ronwen Hayden Williams      1
+Tholo Thabang Matuludi      1
+Khulumani Ndamane           1
+Teboho Mokoena              1
+Thalente Wandile Mbatha     1
+Luka Vuskovic               1
+Hee Chan Hwang              1
+Cesar Rodolfo Blackman      1
+Augustine Boakye            1
+Sphephelo S'miso Sithole    1
+Name: count, dtype: int64
+
+>> TEAM_ID <<
+team_id
+1     26
+2     26
+3     26
+4     26
+5     26
+6     26
+7     26
+8     26
+9     26
+10    26
+11    26
+12    26
+13    26
+14    26
+15    26
+16    26
+17    26
+18    26
+19    26
+20    26
+Name: count, dtype: int64
+
+>> POSITION <<
+position
+DEF    421
+MID    369
+FWD    313
+GK     145
+Name: count, dtype: int64
+
+>> MATCHES_PLAYED <<
+matches_played
+3    275
+4    220
+0    213
+1    187
+2    182
+5     89
+6     35
+8     26
+7     21
+Name: count, dtype: int64
+
+>> MATCHES_STARTED <<
+matches_started
+0    459
+3    187
+1    176
+2    172
+4    145
+5     63
+6     20
+7     16
+8     10
+Name: count, dtype: int64
+
+>> MINUTES_PLAYED <<
+minutes_played
+0      213
+270     66
+360     38
+90      34
+1       21
+180     21
+390     18
+15      10
+480     10
+450      8
+136      8
+44       8
+2        7
+236      7
+29       7
+46       7
+40       7
+7        6
+19       6
+5        6
+Name: count, dtype: int64
+
+>> GOALS <<
+goals
+0.0     854
+NaN     213
+1.0     124
+2.0      29
+3.0      18
+4.0       3
+6.0       2
+7.0       2
+5.0       1
+10.0      1
+8.0       1
+Name: count, dtype: int64
+
+>> ASSISTS <<
+assists
+0.0    887
+NaN    213
+1.0    114
+2.0     22
+3.0      7
+4.0      4
+8.0      1
+Name: count, dtype: int64
+
+>> SHOTS <<
+shots
+0.0     320
+NaN     320
+1.0     194
+2.0      99
+3.0      93
+4.0      62
+5.0      45
+6.0      35
+8.0      14
+7.0      12
+10.0      8
+9.0       8
+14.0      6
+11.0      6
+12.0      5
+17.0      4
+18.0      3
+13.0      3
+20.0      3
+19.0      2
+Name: count, dtype: int64
+
+>> SHOTS_ON_TARGET <<
+shots_on_target
+NaN    1248
+Name: count, dtype: int64
+
+>> YELLOW_CARDS <<
+yellow_cards
+0.0    812
+NaN    213
+1.0    194
+2.0     28
+3.0      1
+Name: count, dtype: int64
+
+>> RED_CARDS <<
+red_cards
+0.0    1020
+NaN     213
+1.0      15
+Name: count, dtype: int64
+
+>> PENALTY_GOALS <<
+penalty_goals
+0    1233
+1      14
+2       1
+Name: count, dtype: int64
+
+>> OWN_GOALS <<
+own_goals
+0    1238
+1       9
+2       1
+Name: count, dtype: int64
+
+>> CLEAN_SHEETS <<
+clean_sheets
+NaN    1103
+0.0     117
+2.0      12
+1.0      12
+4.0       3
+7.0       1
+Name: count, dtype: int64
+
+>> SAVES <<
+saves
+NaN     1103
+0.0       87
+7.0        7
+8.0        7
+12.0       6
+9.0        5
+16.0       4
+11.0       4
+23.0       3
+4.0        3
+18.0       3
+17.0       2
+6.0        2
+25.0       2
+5.0        2
+29.0       1
+10.0       1
+20.0       1
+14.0       1
+15.0       1
+Name: count, dtype: int64
+
+>> GOALS_CONCEDED <<
+goals_conceded
+NaN     1103
+0.0       86
+4.0       11
+3.0        9
+6.0        9
+5.0        9
+8.0        7
+7.0        5
+10.0       3
+1.0        3
+9.0        2
+2.0        1
+Name: count, dtype: int64
+
+>> UNNAMED: 18 <<
+Unnamed: 18
+NaN    1248
+Name: count, dtype: int64
+
+>> AVERAGE_RATING <<
+average_rating
+NaN     320
+6.60     60
+6.50     44
+6.70     43
+6.40     41
+6.80     34
+6.90     29
+6.30     26
+6.63     21
+7.00     21
+6.53     19
+0.00     18
+6.43     17
+6.93     15
+6.20     15
+6.75     15
+7.20     14
+6.65     14
+6.67     14
+6.55     13
+Name: count, dtype: int64
+
+# - - - - - .DESCRIBE() - - - - - #
+         player_id      team_id  ...  Unnamed: 18  average_rating
+count  1248.000000  1248.000000  ...          0.0      928.000000
+mean    624.500000    24.500000  ...          NaN        6.599968
+std     360.410877    13.858953  ...          NaN        1.017304
+min       1.000000     1.000000  ...          NaN        0.000000
+25%     312.750000    12.750000  ...          NaN        6.467500
+50%     624.500000    24.500000  ...          NaN        6.700000
+75%     936.250000    36.250000  ...          NaN        6.950000
+max    1248.000000    48.000000  ...          NaN        8.790000
+
+[8 rows x 18 columns]
+
+
+********** EXPLORACIÓN INICIAL DE DF_SQUADS **********
+
+
+# - - - - - .INFO() - - - - - #
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 1248 entries, 0 to 1247
+Data columns (total 8 columns):
+ #   Column               Non-Null Count  Dtype  
+---  ------               --------------  -----  
+ 0   player_id            1248 non-null   int64  
+ 1   team_id              1248 non-null   int64  
+ 2   player_name          1248 non-null   object 
+ 3   position             1248 non-null   object 
+ 4   club_team            1248 non-null   object 
+ 5   market_value_eur     1158 non-null   float64
+ 6   caps                 1248 non-null   int64  
+ 7   international_goals  1248 non-null   int64  
+dtypes: float64(1), int64(4), object(3)
+memory usage: 78.1+ KB
+
+
+# - - - - - .NUNIQUE() - - - - - #
+player_id              1248
+team_id                  48
+player_name            1241
+position                  4
+club_team               450
+market_value_eur        523
+caps                    137
+international_goals      55
+dtype: int64
+
+
+# - - - - - .VALUE_COUNTS() - - - - - #
+>> PLAYER_ID <<
+player_id
+1209    1
+1210    1
+1211    1
+1212    1
+1213    1
+1214    1
+1215    1
+1216    1
+1201    1
+1202    1
+1203    1
+1204    1
+1205    1
+1206    1
+1207    1
+1208    1
+1193    1
+1194    1
+1195    1
+1196    1
+Name: count, dtype: int64
+
+>> TEAM_ID <<
+team_id
+1     26
+2     26
+3     26
+4     26
+5     26
+6     26
+7     26
+8     26
+9     26
+10    26
+11    26
+12    26
+13    26
+14    26
+15    26
+16    26
+17    26
+18    26
+19    26
+20    26
+Name: count, dtype: int64
+
+>> PLAYER_NAME <<
+player_name
+Mc                           7
+Ali Ahmed                    2
+Carlos Acevedo               1
+Francisco Guillermo Ochoa    1
+Armando Gonzalez             1
+Israel Reyes                 1
+Julián Andrés Quinones       1
+Orbelín Pineda               1
+Obed Goméz Vargas            1
+Gilberto Rafael Mora         1
+Mateo Chavez                 1
+César Saúl Huerta            1
+Guillermo Martinez           1
+Jesús Daniel Gallardo        1
+Luis Gerardo Chavez          1
+Roberto Carlos Alvarado      1
+Luka Vuskovic                1
+Taehyeon Kim                 1
+Cesar Rodolfo Blackman       1
+Augustine Boakye             1
+Name: count, dtype: int64
+
+>> POSITION <<
+position
+DEF    421
+MID    369
+FWD    313
+GK     145
+Name: count, dtype: int64
+
+>> CLUB_TEAM <<
+club_team
+Manchester City FC      19
+FC Bayern München       17
+Paris Saint-Germain     16
+FC Barcelona            15
+Arsenal FC              15
+Al Hilal SC             12
+Crystal Palace FC       12
+Manchester United FC    12
+Atlético De Madrid      12
+Galatasaray SK          11
+Borussia Dortmund       11
+SK Slavia Praha         10
+PSV Eindhoven           10
+Sunderland AFC          10
+AC Milan                10
+Liverpool FC            10
+Fenerbahçe SK           10
+Real Madrid C. F.       10
+CR Flamengo              9
+Al Ahly FC               9
+Name: count, dtype: int64
+
+>> MARKET_VALUE_EUR <<
+market_value_eur
+NaN     90
+2.0     31
+5.0     30
+10.0    26
+4.0     26
+40.0    25
+8.0     24
+3.0     22
+25.0    21
+6.0     20
+1.2     20
+1.5     19
+2.5     18
+20.0    18
+1.8     18
+22.0    17
+12.0    17
+7.0     16
+1.0     16
+15.0    16
+Name: count, dtype: int64
+
+>> CAPS <<
+caps
+4     38
+3     35
+8     34
+5     34
+7     31
+18    29
+14    28
+21    28
+15    27
+12    27
+1     26
+11    24
+10    24
+2     23
+28    23
+31    22
+26    21
+13    21
+9     21
+23    20
+Name: count, dtype: int64
+
+>> INTERNATIONAL_GOALS <<
+international_goals
+0     453
+1     211
+2     127
+3      92
+4      61
+5      42
+6      39
+7      33
+10     25
+8      18
+11     15
+12     14
+9      14
+15     10
+13     10
+17      9
+14      8
+21      5
+26      4
+16      4
+Name: count, dtype: int64
+
+# - - - - - .DESCRIBE() - - - - - #
+         player_id      team_id  ...         caps  international_goals
+count  1248.000000  1248.000000  ...  1248.000000          1248.000000
+mean    624.500000    24.500000  ...    34.991186             4.523237
+std     360.410877    13.858953  ...    32.231233            10.397216
+min       1.000000     1.000000  ...     0.000000             0.000000
+25%     312.750000    12.750000  ...    11.000000             0.000000
+50%     624.500000    24.500000  ...    26.000000             1.000000
+75%     936.250000    36.250000  ...    50.000000             4.000000
+max    1248.000000    48.000000  ...   229.000000           143.000000
+
+[8 rows x 5 columns]
+
+
+********** EXPLORACIÓN INICIAL DE DF_REGISTER **********
+
+
+# - - - - - .INFO() - - - - - #
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 864 entries, 0 to 863
+Data columns (total 6 columns):
+ #   Column      Non-Null Count  Dtype  
+---  ------      --------------  -----  
+ 0   event_id    864 non-null    int64  
+ 1   match_id    849 non-null    float64
+ 2   minute      811 non-null    float64
+ 3   event_type  849 non-null    object 
+ 4   team_id     849 non-null    float64
+ 5   player_id   849 non-null    float64
+dtypes: float64(4), int64(1), object(1)
+memory usage: 40.6+ KB
+
+
+# - - - - - .NUNIQUE() - - - - - #
+event_id      835
+match_id      105
+minute        119
+event_type      9
+team_id        49
+player_id     451
+dtype: int64
+
+
+# - - - - - .VALUE_COUNTS() - - - - - #
+>> EVENT_ID <<
+event_id
+ 371    3
+ 519    3
+ 819    3
+-5      2
+ 350    2
+ 41     2
+ 206    2
+ 35     2
+ 17     2
+ 349    2
+ 138    2
+ 301    2
+ 420    2
+ 444    2
+ 500    2
+ 536    2
+-2      2
+-45     2
+ 617    2
+-1      2
+Name: count, dtype: int64
+
+>> MATCH_ID <<
+match_id
+75.0     21
+103.0    18
+96.0     17
+92.0     17
+4.0      17
+NaN      15
+35.0     15
+68.0     15
+66.0     15
+76.0     15
+95.0     14
+9.0      14
+27.0     13
+100.0    13
+12.0     12
+65.0     12
+70.0     12
+28.0     12
+38.0     11
+10.0     11
+Name: count, dtype: int64
+
+>> MINUTE <<
+minute
+90.0     76
+NaN      53
+121.0    35
+45.0     30
+54.0     16
+55.0     15
+67.0     15
+60.0     15
+82.0     14
+66.0     14
+59.0     14
+89.0     13
+36.0     13
+7.0      12
+43.0     12
+10.0     12
+31.0     12
+86.0     12
+42.0     11
+64.0     11
+Name: count, dtype: int64
+
+>> EVENT_TYPE <<
+event_type
+Goal                     317
+Yellow Card              255
+Assist                   206
+Penalty Shootout Goal     26
+Red Card                  15
+NaN                       15
+Penalty Shootout Miss     14
+VAR Review                10
+Review VAR                 6
+Name: count, dtype: int64
+
+>> TEAM_ID <<
+team_id
+45.0    46
+37.0    43
+33.0    42
+29.0    33
+8.0     31
+17.0    30
+13.0    29
+26.0    29
+21.0    29
+9.0     28
+36.0    27
+25.0    26
+1.0     25
+14.0    24
+10.0    23
+44.0    23
+34.0    23
+5.0     20
+41.0    20
+22.0    18
+Name: count, dtype: int64
+
+>> PLAYER_ID <<
+player_id
+842.0     17
+NaN       15
+946.0     12
+1154.0     9
+919.0      9
+1153.0     8
+189.0      7
+843.0      7
+839.0      7
+544.0      6
+749.0      6
+332.0      6
+969.0      6
+1151.0     6
+329.0      5
+1148.0     5
+876.0      5
+191.0      5
+216.0      5
+423.0      5
+Name: count, dtype: int64
+
+# - - - - - .DESCRIBE() - - - - - #
+         event_id    match_id      minute     team_id    player_id
+count  864.000000  849.000000  811.000000  849.000000   849.000000
+mean   413.682870   53.977621   60.212084   24.946996   636.050648
+std    244.626134   30.939163   51.219155   13.556251   351.968552
+min    -45.000000    1.000000  -45.000000    1.000000     2.000000
+25%    203.750000   27.000000   36.000000   13.000000   329.000000
+50%    413.500000   55.000000   58.000000   26.000000   653.000000
+75%    624.250000   80.000000   83.000000   37.000000   943.000000
+max    999.000000  104.000000  999.000000   48.000000  1239.000000
+
+
+********** EXPLORACIÓN INICIAL DE DF_EUROFEM **********
+
+
+# - - - - - .INFO() - - - - - #
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 19 entries, 0 to 18
+Data columns (total 47 columns):
+ #   Column                 Non-Null Count  Dtype  
+---  ------                 --------------  -----  
+ 0   id_match               19 non-null     int64  
+ 1   home_team              18 non-null     object 
+ 2   away_team              18 non-null     object 
+ 3   home_team_code         19 non-null     object 
+ 4   away_team_code         19 non-null     object 
+ 5   home_score             17 non-null     float64
+ 6   away_score             18 non-null     object 
+ 7   home_penalty           0 non-null      float64
+ 8   away_penalty           0 non-null      float64
+ 9   home_score_total       19 non-null     float64
+ 10  away_score_total       19 non-null     float64
+ 11  winner                 15 non-null     object 
+ 12  winner_reason          18 non-null     object 
+ 13  year                   19 non-null     int64  
+ 14  date                   16 non-null     object 
+ 15  date_time              18 non-null     object 
+ 16  utc_offset_hours       19 non-null     float64
+ 17  group_name             14 non-null     object 
+ 18  matchday_name          18 non-null     float64
+ 19  condition_humidity     0 non-null      float64
+ 20  condition_pitch        0 non-null      float64
+ 21  condition_temperature  0 non-null      float64
+ 22  condition_weather      0 non-null      float64
+ 23  condition_wind_speed   0 non-null      float64
+ 24  status                 19 non-null     object 
+ 25  type                   19 non-null     object 
+ 26  round                  19 non-null     object 
+ 27  round_mode             19 non-null     object 
+ 28  match_attendance       18 non-null     float64
+ 29  stadium_id             19 non-null     int64  
+ 30  stadium_country_code   19 non-null     object 
+ 31  stadium_capacity       18 non-null     object 
+ 32  stadium_latitude       18 non-null     object 
+ 33  stadium_longitude      18 non-null     object 
+ 34  stadium_pitch_length   17 non-null     float64
+ 35  stadium_pitch_width    17 non-null     object 
+ 36  goals                  18 non-null     object 
+ 37  penalties_missed       0 non-null      float64
+ 38  penalties              0 non-null      float64
+ 39  red_cards              2 non-null      float64
+ 40  game_referees          16 non-null     object 
+ 41  stadium_city           17 non-null     object 
+ 42  stadium_name           17 non-null     object 
+ 43  stadium_name_media     19 non-null     object 
+ 44  stadium_name_official  19 non-null     object 
+ 45  stadium_name_event     19 non-null     object 
+ 46  stadium_name_sponsor   18 non-null     object 
+dtypes: float64(17), int64(3), object(27)
+memory usage: 7.1+ KB
+
+
+# - - - - - .NUNIQUE() - - - - - #
+id_match                 15
+home_team                11
+away_team                11
+home_team_code            8
+away_team_code            8
+home_score                7
+away_score                7
+home_penalty              1
+away_penalty              1
+home_score_total          6
+away_score_total          4
+winner                    9
+winner_reason             5
+year                      1
+date                     13
+date_time                14
+utc_offset_hours          1
+group_name                3
+matchday_name             2
+condition_humidity        1
+condition_pitch           1
+condition_temperature     1
+condition_weather         1
+condition_wind_speed      1
+status                    3
+type                      4
+round                     4
+round_mode                4
+match_attendance         14
+stadium_id                6
+stadium_country_code      3
+stadium_capacity          9
+stadium_latitude          9
+stadium_longitude         9
+stadium_pitch_length      6
+stadium_pitch_width       6
+goals                    15
+penalties_missed          1
+penalties                 1
+red_cards                 2
+game_referees             2
+stadium_city              8
+stadium_name              8
+stadium_name_media        6
+stadium_name_official     6
+stadium_name_event        6
+stadium_name_sponsor      7
+dtype: int64
+
+
+# - - - - - .VALUE_COUNTS() - - - - - #
+>> ID_MATCH <<
+id_match
+67996    2
+67474    2
+67469    2
+67470    2
+67473    1
+67995    1
+67997    1
+67471    1
+67472    1
+67468    1
+67467    1
+67465    1
+67466    1
+67464    1
+67463    1
+Name: count, dtype: int64
+
+>> HOME_TEAM <<
+home_team
+France      4
+Denmark     3
+Norway      3
+Germany     2
+SWEDEN      1
+England     1
+Sweden      1
+NaN         1
+Italy       1
+Russia*     1
+Germany     1
+Name: count, dtype: int64
+
+>> AWAY_TEAM <<
+away_team
+Italy         4
+Sweden        3
+Denmark       3
+England       2
+NORWAY        1
+Russia*       1
+Norway        1
+Germany       1
+NaN           1
+France        1
+  Sweden      1
+Name: count, dtype: int64
+
+>> HOME_TEAM_CODE <<
+home_team_code
+GER    4
+FRA    4
+DEN    3
+NOR    3
+SWE    2
+ENG    1
+ITA    1
+RUS    1
+Name: count, dtype: int64
+
+>> AWAY_TEAM_CODE <<
+away_team_code
+SWE    4
+ITA    4
+DEN    3
+NOR    2
+RUS    2
+ENG    2
+GER    1
+FRA    1
+Name: count, dtype: int64
+
+>> HOME_SCORE <<
+home_score
+1.0     6
+3.0     4
+0.0     3
+NaN     2
+12.0    2
+4.0     1
+5.0     1
+Name: count, dtype: int64
+
+>> AWAY_SCORE <<
+away_score
+1.0    7
+0.0    5
+15     2
+4.0    2
+-2     1
+0,0    1
+NaN    1
+Name: count, dtype: int64
+
+>> HOME_PENALTY <<
+home_penalty
+NaN    19
+Name: count, dtype: int64
+
+>> AWAY_PENALTY <<
+away_penalty
+NaN    19
+Name: count, dtype: int64
+
+>> HOME_SCORE_TOTAL <<
+home_score_total
+1.0    7
+3.0    4
+0.0    3
+2.0    3
+4.0    1
+5.0    1
+Name: count, dtype: int64
+
+>> AWAY_SCORE_TOTAL <<
+away_score_total
+0.0    9
+1.0    7
+4.0    2
+3.0    1
+Name: count, dtype: int64
+
+>> WINNER <<
+winner
+Germany     4
+NaN         4
+Denmark     3
+France      2
+Sweden      2
+ Germany    1
+ Sweden     1
+Norway      1
+Italy       1
+Name: count, dtype: int64
+
+>> WINNER_REASON <<
+winner_reason
+WIN_REGULAR          12
+DRAW                  3
+  WIN_REGULAR         2
+WIN_ON_EXTRA_TIME     1
+NaN                   1
+Name: count, dtype: int64
+
+>> YEAR <<
+year
+2001    19
+Name: count, dtype: int64
+
+>> DATE <<
+date
+2001-06-28      4
+NaN             3
+07/07/2001      2
+ 07/07/2001     1
+7/7/01          1
+07-07-2001      1
+2001/07/07      1
+2001-07-07      1
+July 7, 2001    1
+2001-06-27      1
+2001-06-25      1
+2001-06-24      1
+07.07.2001      1
+Name: count, dtype: int64
+
+>> DATE_TIME <<
+date_time
+2001-07-04T15:30:00Z         2
+2001-07-01T14:30:00Z         2
+2001-06-30T12:10:00Z         2
+2001-06-28T17:45:00Z         2
+2001-06-28T15:30:00Z         2
+2001-07-07T13:00:00Z         1
+NaN                          1
+04-07-2001T13:05:00Z         1
+2001-06-27T15:00:00Z         1
+ 2001-06-30T14:00:00Z        1
+2001-07-01T12:00:00+02:00    1
+2001/07/04 15:30             1
+2001-07-07 13:00:00          1
+2001-06-23T12:15:00Z         1
+Name: count, dtype: int64
+
+>> UTC_OFFSET_HOURS <<
+utc_offset_hours
+2.0    19
+Name: count, dtype: int64
+
+>> GROUP_NAME <<
+group_name
+Group B - NOR /  FRA / ITA / DEN    9
+NaN                                 5
+Group A - GER / SWE / RUS / ENG     5
+Name: count, dtype: int64
+
+>> MATCHDAY_NAME <<
+matchday_name
+1.0    18
+NaN     1
+Name: count, dtype: int64
+
+>> CONDITION_HUMIDITY <<
+condition_humidity
+NaN    19
+Name: count, dtype: int64
+
+>> CONDITION_PITCH <<
+condition_pitch
+NaN    19
+Name: count, dtype: int64
+
+>> CONDITION_TEMPERATURE <<
+condition_temperature
+NaN    19
+Name: count, dtype: int64
+
+>> CONDITION_WEATHER <<
+condition_weather
+NaN    19
+Name: count, dtype: int64
+
+>> CONDITION_WIND_SPEED <<
+condition_wind_speed
+NaN    19
+Name: count, dtype: int64
+
+>> STATUS <<
+status
+FINISHED        17
+finished         1
+  FINISHED       1
+Name: count, dtype: int64
+
+>> TYPE <<
+type
+GROUP_STAGE        11
+SINGLE              4
+ GROUP_STAGE        2
+  GROUP_STAGE       2
+Name: count, dtype: int64
+
+>> ROUND <<
+round
+GROUP_STANDINGS     12
+SEMIFINAL            3
+ GROUP_STANDINGS     3
+FINAL                1
+Name: count, dtype: int64
+
+>> ROUND_MODE <<
+round_mode
+GROUP        14
+KNOCK_OUT     3
+FINAL         1
+GROUP         1
+Name: count, dtype: int64
+
+>> MATCH_ATTENDANCE <<
+match_attendance
+ 3100.0      3
+ 7200.0      2
+ 5400.0      2
+ 6600.0      2
+ 18000.0     1
+ 999999.0    1
+ 820.0       1
+ 3480.0      1
+ 11312.0     1
+ NaN         1
+ 6249.0      1
+ 3200.0      1
+-50.0        1
+ 10282.0     1
+Name: count, dtype: int64
+
+>> STADIUM_ID <<
+stadium_id
+70852    7
+64547    3
+64546    3
+78031    2
+82925    2
+82924    2
+Name: count, dtype: int64
+
+>> STADIUM_COUNTRY_CODE <<
+stadium_country_code
+GER     16
+ger      2
+ GER     1
+Name: count, dtype: int64
+
+>> STADIUM_CAPACITY <<
+stadium_capacity
+0.0        5
+14596.0    4
+15400.0    3
+5228.0     2
+14596,0    1
+1000000    1
+NaN        1
+-100       1
+14500.0    1
+Name: count, dtype: int64
+
+>> STADIUM_LATITUDE <<
+stadium_latitude
+48.4045361    5
+50.9602083    3
+48,4          2
+48.8405139    2
+-95.0         2
+48.4786333    2
+50.9160389    1
+NaN           1
+-95           1
+Name: count, dtype: int64
+
+>> STADIUM_LONGITUDE <<
+stadium_longitude
+10.0096306    6
+9.189975      4
+11.0372528    3
+NaN           1
+10,1          1
+ 195          1
+11.5829667    1
+10.0722306    1
+195           1
+Name: count, dtype: int64
+
+>> STADIUM_PITCH_LENGTH <<
+stadium_pitch_length
+104.0    7
+105.0    5
+102.0    3
+NaN      2
+250.0    1
+20.0     1
+Name: count, dtype: int64
+
+>> STADIUM_PITCH_WIDTH <<
+stadium_pitch_width
+68.0      9
+70.0      3
+ 68.0     2
+5         2
+NaN       2
+68,0      1
+Name: count, dtype: int64
+
+>> GOALS <<
+goals
+[{'phase': 'FIRST_HALF', 'time': {'minute': 9, 'second': 1}, 'international_name': 'Tina Nordlund', 'club_shirt_name': 'Nordlund', 'country_code': 'SWE', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              2
+[{'phase': 'FIRST_HALF', 'time': {'minute': 37, 'second': 1}, 'international_name': 'Marinette Pichon', 'club_shirt_name': 'Pichon', 'country_code': 'FRA', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 74, 'second': 2}, 'international_name': 'Françoise Jezequel', 'club_shirt_name': 'Jezequel', 'country_code': 'FRA', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': None, 'goal_type': 'PENALTY'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             2
+[{'phase': 'FIRST_HALF', 'time': {'minute': 13, 'second': 1}, 'international_name': 'Maria Rita Guarino', 'club_shirt_name': '', 'country_code': 'ITA', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'FIRST_HALF', 'time': {'minute': 16, 'second': 2}, 'international_name': 'Dagny Mellgren', 'club_shirt_name': 'Mellgren', 'country_code': 'NOR', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          2
+[{'phase': 'FIRST_HALF', 'time': {'minute': 15, 'second': 1}, 'international_name': 'Gitte Krogh', 'club_shirt_name': 'Krogh', 'country_code': 'DEN', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'PENALTY'}, {'phase': 'FIRST_HALF', 'time': {'minute': 18, 'second': 2}, 'international_name': 'Christina Bonde', 'club_shirt_name': 'Bonde', 'country_code': 'DEN', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'FIRST_HALF', 'time': {'minute': 21, 'second': 3}, 'international_name': 'Marinette Pichon', 'club_shirt_name': 'Pichon', 'country_code': 'FRA', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'FIRST_HALF', 'time': {'minute': 27, 'second': 4}, 'international_name': 'Stéphanie Mugneret-Béghé', 'club_shirt_name': 'Mugneret-Béghé', 'country_code': 'FRA', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 71, 'second': 5}, 'international_name': 'Julie Hauge Andersson', 'club_shirt_name': 'Andersson', 'country_code': 'DEN', 'national_field_position': 'DEFENDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 79, 'second': 6}, 'international_name': 'Gaëlle Blouin', 'club_shirt_name': 'Blouin', 'country_code': 'FRA', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 84, 'second': 7}, 'international_name': 'Gitte Krogh', 'club_shirt_name': 'Krogh', 'country_code': 'DEN', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'SCORED'}]    2
+[{'phase': 'SECOND_HALF', 'time': {'minute': 84, 'second': 1}, 'international_name': 'Merete Pedersen', 'club_shirt_name': 'M. Pedersen', 'country_code': 'DEN', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          1
+[{'phase': 'SECOND_HALF', 'time': {'minute': 57, 'second': 1}, 'international_name': 'Sandra Smisek', 'club_shirt_name': 'Smisek', 'country_code': 'GER', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              1
+[{'phase': 'EXTRA_TIME_FIRST_HALF', 'time': {'minute': 97, 'second': 1}, 'international_name': 'Claudia Müller', 'club_shirt_name': 'Müller', 'country_code': 'GER', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      1
+NaN                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     1
+[{'phase': 'SECOND_HALF', 'time': {'minute': 76, 'second': 1}, 'international_name': 'Linda Fagerström', 'club_shirt_name': 'Fagerström', 'country_code': 'SWE', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       1
+[{'phase': 'FIRST_HALF', 'time': {'minute': 2, 'second': 1}, 'international_name': 'Jane Törnqvist', 'club_shirt_name': '', 'country_code': 'SWE', 'national_field_position': 'DEFENDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'FIRST_HALF', 'time': {'minute': 26, 'second': 2}, 'international_name': 'Kristin Bengtsson', 'club_shirt_name': 'Bengtsson', 'country_code': 'SWE', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 74, 'second': 3}, 'international_name': 'Hanna Ljungberg', 'club_shirt_name': 'Ljungberg', 'country_code': 'SWE', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': '10', 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 80, 'second': 4}, 'international_name': 'Sofia Eriksson', 'club_shirt_name': 'Eriksson', 'country_code': 'SWE', 'national_field_position': 'DEFENDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             1
+[{'phase': 'FIRST_HALF', 'time': {'minute': 43, 'second': 1}, 'international_name': 'Bettina Wiegmann', 'club_shirt_name': 'Wiegmann', 'country_code': 'GER', 'national_field_position': '', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 50, 'second': 2}, 'international_name': 'Birgit Prinz', 'club_shirt_name': 'Prinz', 'country_code': 'GER', 'national_field_position': '', 'national_jersey_number': '9', 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 69, 'second': 3}, 'international_name': 'Maren Meinert', 'club_shirt_name': 'Meinert', 'country_code': 'GER', 'national_field_position': '', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 73, 'second': 4}, 'international_name': 'Sandra Smisek', 'club_shirt_name': 'Smisek', 'country_code': 'GER', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 89, 'second': 5}, 'international_name': 'Sandra Smisek', 'club_shirt_name': 'Smisek', 'country_code': 'GER', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  1
+[{'phase': 'FIRST_HALF', 'time': {'minute': 14, 'second': 1}, 'international_name': 'Monica Knudsen', 'club_shirt_name': '', 'country_code': 'NOR', 'national_field_position': '', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'FIRST_HALF', 'time': {'minute': 18, 'second': 2}, 'international_name': 'Emmanuelle Sykora', 'club_shirt_name': 'Sykora', 'country_code': 'FRA', 'national_field_position': 'DEFENDER', 'national_jersey_number': None, 'goal_type': 'OWN'}, {'phase': 'FIRST_HALF', 'time': {'minute': 40, 'second': 3}, 'international_name': 'Dagny Mellgren', 'club_shirt_name': 'Mellgren', 'country_code': 'NOR', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             1
+[{'phase': 'FIRST_HALF', 'time': {'minute': 12, 'second': 1}, 'international_name': 'Patrizia Panico', 'club_shirt_name': '', 'country_code': 'ITA', 'national_field_position': '', 'national_jersey_number': '9', 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 72, 'second': 2}, 'international_name': 'Patrizia Panico', 'club_shirt_name': '', 'country_code': 'ITA', 'national_field_position': '', 'national_jersey_number': '9', 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 74, 'second': 3}, 'international_name': 'Julie Rydahl', 'club_shirt_name': 'Bukh', 'country_code': 'DEN', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': '8', 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             1
+[{'phase': 'FIRST_HALF', 'time': {'injuryMinute': 1, 'minute': 45, 'second': 1}, 'international_name': 'Angela Banks', 'club_shirt_name': 'Banks', 'country_code': 'ENG', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 63, 'second': 2}, 'international_name': 'Alexandra Svetlitskaia', 'club_shirt_name': 'Svetlitskaia', 'country_code': 'RUS', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': None, 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1
+[{'phase': 'FIRST_HALF', 'time': {'minute': 14, 'second': 1}, 'international_name': 'Hanna Ljungberg', 'club_shirt_name': 'Ljungberg', 'country_code': 'SWE', 'national_field_position': 'MIDFIELDER', 'national_jersey_number': '10', 'goal_type': 'SCORED'}, {'phase': 'FIRST_HALF', 'time': {'minute': 42, 'second': 2}, 'international_name': 'Claudia Müller', 'club_shirt_name': 'Müller', 'country_code': 'GER', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 65, 'second': 3}, 'international_name': 'Claudia Müller', 'club_shirt_name': 'Müller', 'country_code': 'GER', 'national_field_position': 'FORWARD', 'national_jersey_number': None, 'goal_type': 'SCORED'}, {'phase': 'SECOND_HALF', 'time': {'minute': 78, 'second': 4}, 'international_name': 'Maren Meinert', 'club_shirt_name': 'Meinert', 'country_code': 'GER', 'national_field_position': '', 'national_jersey_number': None, 'goal_type': 'SCORED'}]                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          1
+Name: count, dtype: int64
+
+>> PENALTIES_MISSED <<
+penalties_missed
+NaN    19
+Name: count, dtype: int64
+
+>> PENALTIES <<
+penalties
+NaN    19
+Name: count, dtype: int64
+
+>> RED_CARDS <<
+red_cards
+NaN     17
+20.0     2
+Name: count, dtype: int64
+
+>> GAME_REFEREES <<
+game_referees
+[]     16
+NaN     3
+Name: count, dtype: int64
+
+>> STADIUM_CITY <<
+stadium_city
+Reutlingen    4
+Ulm           3
+Jena          3
+  Ulm         2
+Aalen         2
+NaN           2
+Erfurt        2
+ERFURT        1
+Name: count, dtype: int64
+
+>> STADIUM_NAME <<
+stadium_name
+Donaustadion              5
+Ernst-Abbe Sportfeld      3
+Arena Aalen               2
+donaustadion              2
+Steigerwaldstadion        2
+NaN                       2
+SSV Reutlingen            2
+  Steigerwaldstadion      1
+Name: count, dtype: int64
+
+>> STADIUM_NAME_MEDIA <<
+stadium_name_media
+Donaustadion            7
+Steigerwaldstadion      3
+Ernst-Abbe Sportfeld    3
+Wald Stadion            2
+Kreuzeiche              2
+SSV Reutlingen          2
+Name: count, dtype: int64
+
+>> STADIUM_NAME_OFFICIAL <<
+stadium_name_official
+Donaustadion            7
+Steigerwaldstadion      3
+Ernst-Abbe Sportfeld    3
+Arena Aalen             2
+Kreuzeiche              2
+SSV Reutlingen          2
+Name: count, dtype: int64
+
+>> STADIUM_NAME_EVENT <<
+stadium_name_event
+Donaustadion            7
+Steigerwaldstadion      3
+Ernst-Abbe Sportfeld    3
+Arena Aalen             2
+Kreuzeiche              2
+SSV Reutlingen          2
+Name: count, dtype: int64
+
+>> STADIUM_NAME_SPONSOR <<
+stadium_name_sponsor
+Donaustadion          7
+Steigerwaldstadion    3
+ad hoc arena          3
+SSV Reutlingen        2
+Kreuzeiche            2
+NaN                   1
+Scholz Arena          1
+Name: count, dtype: int64
+
+# - - - - - .DESCRIBE() - - - - - #
+           id_match  home_score  ...  penalties  red_cards
+count     19.000000   17.000000  ...        0.0        2.0
+mean   67579.947368    3.000000  ...        NaN       20.0
+std      220.757905    3.691206  ...        NaN        0.0
+min    67463.000000    0.000000  ...        NaN       20.0
+25%    67467.500000    1.000000  ...        NaN       20.0
+50%    67470.000000    1.000000  ...        NaN       20.0
+75%    67474.000000    3.000000  ...        NaN       20.0
+max    67997.000000   12.000000  ...        NaN       20.0
+
+[8 rows x 20 columns]
+
+
+********** EXPLORACIÓN INICIAL DE DF_LINEUPS **********
+
+
+# - - - - - .INFO() - - - - - #
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 5423 entries, 0 to 5422
+Data columns (total 7 columns):
+ #   Column             Non-Null Count  Dtype  
+---  ------             --------------  -----  
+ 0   lineup_id          5421 non-null   float64
+ 1   match_id           5420 non-null   float64
+ 2   player_id          5419 non-null   float64
+ 3   team_id            5420 non-null   float64
+ 4   is_starting_xi     5415 non-null   object 
+ 5   tactical_position  5412 non-null   object 
+ 6   minutes_played     5412 non-null   object 
+dtypes: float64(4), object(3)
+memory usage: 296.7+ KB
+
+
+# - - - - - .NUNIQUE() - - - - - #
+lineup_id            5407
+match_id              105
+player_id            1249
+team_id                49
+is_starting_xi         10
+tactical_position      11
+minutes_played        124
+dtype: int64
+
+
+# - - - - - .VALUE_COUNTS() - - - - - #
+>> LINEUP_ID <<
+lineup_id
+1383.0    2
+NaN       2
+552.0     2
+40.0      2
+209.0     2
+1516.0    2
+2620.0    2
+1361.0    2
+2541.0    2
+2857.0    2
+3241.0    2
+3540.0    2
+3699.0    2
+3712.0    2
+4294.0    2
+4401.0    2
+21.0      1
+22.0      1
+23.0      1
+24.0      1
+Name: count, dtype: int64
+
+>> MATCH_ID <<
+match_id
+27.0    54
+72.0    54
+5.0     53
+11.0    53
+30.0    53
+55.0    53
+49.0    53
+51.0    53
+1.0     53
+85.0    53
+83.0    53
+69.0    53
+63.0    53
+14.0    52
+15.0    52
+12.0    52
+13.0    52
+9.0     52
+8.0     52
+7.0     52
+Name: count, dtype: int64
+
+>> PLAYER_ID <<
+player_id
+731.0    8
+732.0    8
+733.0    8
+734.0    8
+735.0    8
+736.0    8
+737.0    8
+729.0    8
+739.0    8
+740.0    8
+741.0    8
+742.0    8
+743.0    8
+744.0    8
+745.0    8
+730.0    8
+962.0    8
+954.0    8
+955.0    8
+956.0    8
+Name: count, dtype: int64
+
+>> TEAM_ID <<
+team_id
+37.0    208
+45.0    208
+33.0    208
+29.0    207
+8.0     157
+10.0    156
+36.0    156
+25.0    156
+1.0     131
+5.0     131
+44.0    131
+26.0    130
+13.0    130
+14.0    130
+9.0     130
+41.0    130
+46.0    106
+39.0    105
+2.0     105
+38.0    105
+Name: count, dtype: int64
+
+>> IS_STARTING_XI <<
+is_starting_xi
+0          3107
+1          2293
+NaN           8
+True          5
+ true         3
+no            2
+FALSE         2
+ false        1
+False         1
+TRUE          1
+Name: count, dtype: int64
+
+>> TACTICAL_POSITION <<
+tactical_position
+DEF        1811
+MID        1597
+FWD        1368
+GK          626
+NaN          11
+GK            3
+SUB           2
+UNKNOWN       2
+gk            1
+ GK           1
+              1
+Name: count, dtype: int64
+
+>> MINUTES_PLAYED <<
+minutes_played
+0      2128
+90     1288
+120      95
+1        88
+46       87
+44       79
+71       45
+45       43
+72       41
+19       41
+30       38
+18       38
+75       35
+60       32
+76       31
+6        31
+14       31
+15       31
+84       31
+24       30
+Name: count, dtype: int64
+
+# - - - - - .DESCRIBE() - - - - - #
+        lineup_id     match_id    player_id      team_id
+count  5421.00000  5420.000000  5419.000000  5420.000000
+mean   2703.94632    52.474539   638.920280    25.045572
+std    1561.16315    30.012538   359.884101    13.837414
+min       1.00000     1.000000     1.000000     1.000000
+25%    1354.00000    27.000000   322.500000    13.000000
+50%    2705.00000    52.000000   656.000000    26.000000
+75%    4055.00000    78.000000   946.500000    37.000000
+max    5408.00000   104.000000  1248.000000    48.000000
+
+
+********** EXPLORACIÓN INICIAL DE DF_STAGES **********
+
+
+# - - - - - .INFO() - - - - - #
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 9 entries, 0 to 8
+Data columns (total 5 columns):
+ #   Column             Non-Null Count  Dtype  
+---  ------             --------------  -----  
+ 0   stage_id           9 non-null      int64  
+ 1   stage_name         9 non-null      object 
+ 2   is_knockout        9 non-null      bool   
+ 3   num_partidos       7 non-null      float64
+ 4   fecha_inicio_fase  8 non-null      object 
+dtypes: bool(1), float64(1), int64(1), object(2)
+memory usage: 429.0+ bytes
+
+
+# - - - - - .NUNIQUE() - - - - - #
+stage_id             7
+stage_name           7
+is_knockout          2
+num_partidos         7
+fecha_inicio_fase    7
+dtype: int64
+
+
+# - - - - - .VALUE_COUNTS() - - - - - #
+>> STAGE_ID <<
+stage_id
+3    2
+6    2
+1    1
+2    1
+4    1
+5    1
+7    1
+Name: count, dtype: int64
+
+>> STAGE_NAME <<
+stage_name
+Round of 16          2
+Third-place match    2
+Group Stage          1
+Round of 32          1
+Quarter-finals       1
+Semi-finals          1
+Final                1
+Name: count, dtype: int64
+
+>> IS_KNOCKOUT <<
+is_knockout
+True     8
+False    1
+Name: count, dtype: int64
+
+>> NUM_PARTIDOS <<
+num_partidos
+NaN      2
+999.0    2
+104.0    1
+32.0     1
+8.0      1
+4.0      1
+1.0      1
+Name: count, dtype: int64
+
+>> FECHA_INICIO_FASE <<
+fecha_inicio_fase
+July 4, 2026    2
+14/07/2026      2
+11/06/2026      1
+2026-06-28      1
+NaN             1
+09-jul-2026     1
+19-07-2026      1
+Name: count, dtype: int64
+
+# - - - - - .DESCRIBE() - - - - - #
+       stage_id  num_partidos
+count  9.000000      7.000000
+mean   4.111111    306.714286
+std    2.027588    474.237533
+min    1.000000      1.000000
+25%    3.000000      6.000000
+50%    4.000000     32.000000
+75%    6.000000    551.500000
+max    7.000000    999.000000
+
+
+********** EXPLORACIÓN INICIAL DE DF_MATCHES202 **********
+
+
+# - - - - - .INFO() - - - - - #
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 979 entries, 0 to 978
+Data columns (total 46 columns):
+ #   Column                           Non-Null Count  Dtype  
+---  ------                           --------------  -----  
+ 0   home_team                        979 non-null    object 
+ 1   away_team                        979 non-null    object 
+ 2   home_score                       979 non-null    int64  
+ 3   home_xg                          131 non-null    float64
+ 4   home_penalty                     35 non-null     float64
+ 5   away_score                       979 non-null    int64  
+ 6   away_xg                          131 non-null    float64
+ 7   away_penalty                     35 non-null     float64
+ 8   home_manager                     979 non-null    object 
+ 9   home_captain                     654 non-null    object 
+ 10  away_manager                     979 non-null    object 
+ 11  away_captain                     654 non-null    object 
+ 12  Attendance                       979 non-null    int64  
+ 13  Venue                            979 non-null    object 
+ 14  Officials                        720 non-null    object 
+ 15  Round                            979 non-null    object 
+ 16  Date                             979 non-null    object 
+ 17  Score                            979 non-null    object 
+ 18  Referee                          720 non-null    object 
+ 19  Notes                            74 non-null     object 
+ 20  Host                             979 non-null    object 
+ 21  Year                             979 non-null    int64  
+ 22  home_goal                        728 non-null    object 
+ 23  away_goal                        579 non-null    object 
+ 24  home_goal_long                   728 non-null    object 
+ 25  away_goal_long                   579 non-null    object 
+ 26  home_own_goal                    40 non-null     object 
+ 27  away_own_goal                    17 non-null     object 
+ 28  home_penalty_goal                117 non-null    object 
+ 29  away_penalty_goal                85 non-null     object 
+ 30  home_penalty_miss_long           7 non-null      object 
+ 31  away_penalty_miss_long           9 non-null      object 
+ 32  home_penalty_shootout_goal_long  34 non-null     object 
+ 33  away_penalty_shootout_goal_long  34 non-null     object 
+ 34  home_penalty_shootout_miss_long  24 non-null     object 
+ 35  away_penalty_shootout_miss_long  30 non-null     object 
+ 36  home_red_card                    51 non-null     object 
+ 37  away_red_card                    54 non-null     object 
+ 38  home_yellow_red_card             24 non-null     object 
+ 39  away_yellow_red_card             31 non-null     object 
+ 40  home_yellow_card_long            631 non-null    object 
+ 41  away_yellow_card_long            640 non-null    object 
+ 42  home_substitute_in_long          754 non-null    object 
+ 43  away_substitute_in_long          761 non-null    object 
+ 44  asistencia_estadio               901 non-null    float64
+ 45  temperatura_c                    865 non-null    object 
+dtypes: float64(5), int64(4), object(37)
+memory usage: 352.0+ KB
+
+
+# - - - - - .NUNIQUE() - - - - - #
+home_team                           82
+away_team                           86
+home_score                          11
+home_xg                             36
+home_penalty                         7
+away_score                           7
+away_xg                             32
+away_penalty                         7
+home_manager                       329
+home_captain                       281
+away_manager                       371
+away_captain                       335
+Attendance                         737
+Venue                              205
+Officials                          697
+Round                               12
+Date                               378
+Score                               71
+Referee                            323
+Notes                               24
+Host                                17
+Year                                22
+home_goal                          718
+away_goal                          572
+home_goal_long                     719
+away_goal_long                     572
+home_own_goal                       40
+away_own_goal                       18
+home_penalty_goal                  117
+away_penalty_goal                   85
+home_penalty_miss_long               7
+away_penalty_miss_long              10
+home_penalty_shootout_goal_long     35
+away_penalty_shootout_goal_long     35
+home_penalty_shootout_miss_long     25
+away_penalty_shootout_miss_long     31
+home_red_card                       52
+away_red_card                       55
+home_yellow_red_card                24
+away_yellow_red_card                32
+home_yellow_card_long              621
+away_yellow_card_long              626
+home_substitute_in_long            741
+away_substitute_in_long            748
+asistencia_estadio                 688
+temperatura_c                      251
+dtype: int64
+
+
+# - - - - - .VALUE_COUNTS() - - - - - #
+>> HOME_TEAM <<
+home_team
+Brazil            86
+Argentina         60
+Italy             57
+England           42
+Germany           42
+France            39
+West Germany      38
+Spain             34
+Netherlands       33
+Uruguay           33
+Sweden            30
+Belgium           24
+Portugal          22
+Poland            21
+Korea Republic    20
+Mexico            18
+Hungary           18
+Soviet Union      18
+Yugoslavia        16
+Switzerland       16
+Name: count, dtype: int64
+
+>> AWAY_TEAM <<
+away_team
+Mexico            43
+France            37
+England           35
+Spain             34
+Brazil            29
+Argentina         29
+Belgium           28
+Uruguay           26
+Italy             26
+Switzerland       25
+Netherlands       23
+Sweden            22
+Korea Republic    22
+United States     21
+Czechoslovakia    20
+Croatia           20
+Chile             19
+Bulgaria          19
+Poland            18
+West Germany      18
+Name: count, dtype: int64
+
+>> HOME_SCORE <<
+home_score
+1     288
+2     232
+0     211
+3     129
+4      64
+6      20
+5      20
+7       8
+8       4
+9       2
+10      1
+Name: count, dtype: int64
+
+>> HOME_XG <<
+home_xg
+NaN    848
+1.4     13
+0.9     13
+1.7      8
+0.6      8
+1.0      7
+0.7      7
+0.8      6
+1.3      6
+2.4      5
+0.3      5
+2.0      4
+1.2      4
+0.5      4
+2.2      4
+1.6      4
+2.6      3
+2.3      3
+1.1      3
+1.5      3
+Name: count, dtype: int64
+
+>> HOME_PENALTY <<
+home_penalty
+NaN    944
+3.0     13
+4.0     11
+5.0      5
+1.0      3
+2.0      2
+0.0      1
+Name: count, dtype: int64
+
+>> AWAY_SCORE <<
+away_score
+1    365
+0    350
+2    177
+3     63
+4     15
+5      6
+7      3
+Name: count, dtype: int64
+
+>> AWAY_XG <<
+away_xg
+NaN    848
+0.9     14
+1.0     11
+0.5      8
+1.3      8
+0.6      7
+0.7      7
+1.4      7
+0.1      6
+1.5      5
+1.9      5
+0.3      5
+2.1      5
+0.8      5
+1.2      5
+1.7      4
+0.4      4
+1.1      3
+1.6      3
+2.4      3
+Name: count, dtype: int64
+
+>> AWAY_PENALTY <<
+away_penalty
+NaN    944
+3.0     11
+4.0     10
+2.0      9
+5.0      3
+0.0      1
+1.0      1
+Name: count, dtype: int64
+
+>> HOME_MANAGER <<
+home_manager
+Helmut Schoen              17
+Luiz Felipe Scolari        15
+Carlos Alberto Parreira    13
+Didier Deschamps           12
+Enzo Bearzot               12
+Joachim Löw                11
+Guus Hiddink               11
+Sepp Herberger             11
+Óscar Tabárez              11
+Cesar Luis Menotti         11
+Mario Zagallo              10
+Carlos Bilardo              9
+Franz Beckenbauer           9
+Berti Vogts                 9
+Vittorio Pozzo              9
+George Raynor               8
+Jürgen Klinsmann            8
+Sven-Göran Eriksson         8
+Alf Ramsey                  8
+Bobby Robson                8
+Name: count, dtype: int64
+
+>> HOME_CAPTAIN <<
+home_captain
+NaN                      325
+Lothar Matthäus           11
+Daniel Passarella         11
+Diego Maradona            11
+Dino Zoff                 10
+Uwe Seeler                10
+Hugo Lloris                9
+Bobby Moore                8
+Hilderaldo Bellini         7
+Carlos Alberto Torres      7
+Giuseppe Bergomi           7
+Władysław Żmuda            7
+Kazimierz Deyna            7
+Luka Modrić                7
+Lionel Messi               7
+Obdulio Varela             7
+Mauro Ramos                6
+Harry Kane                 6
+Eden Hazard                6
+Karl-Heinz Rummenigge      6
+Name: count, dtype: int64
+
+>> AWAY_MANAGER <<
+away_manager
+Henri Michel               10
+Carlos Alberto Parreira    10
+Guy Thys                    9
+Walter Winterbottom         9
+Didier Deschamps            8
+Lajos Baroti                8
+Helmut Schoen               8
+Guus Hiddink                8
+Raymond Domenech            7
+Luiz Felipe Scolari         7
+Fernando Santos             7
+Zlatko Dalić                7
+Joachim Löw                 7
+Carlos Queiroz              7
+Sepp Herberger              7
+Miroslav Blažević           7
+Bora Milutinovic            7
+Miljan Miljanic             6
+Sven-Göran Eriksson         6
+Şenol Güneş                 6
+Name: count, dtype: int64
+
+>> AWAY_CAPTAIN <<
+away_captain
+NaN                   325
+Ladislav Novák          8
+Billy Wright            7
+Luka Modrić             7
+Jan Ceulemans           7
+Michel Platini          6
+Carlos Valderrama       6
+Harry Kane              6
+Héctor Chumpitaz        6
+Kazimierz Deyna         6
+Gustavo Peña            5
+Diego Maradona          5
+Franz Beckenbauer       5
+Emilio Butragueño       4
+Silviu Lung             4
+Jonas Thern             4
+Antonio Carbajal        4
+Borislav Mikhailov      4
+Boris Gaganelov         4
+Horacio Troche          4
+Name: count, dtype: int64
+
+>> ATTENDANCE <<
+Attendance
+45000    13
+43000    12
+52000    11
+48000     9
+65000     9
+25000     8
+78011     7
+80000     7
+41000     6
+31800     6
+72000     6
+36000     6
+66000     6
+28000     6
+20000     6
+46000     5
+50000     5
+44190     5
+19000     5
+35500     5
+Name: count, dtype: int64
+
+>> VENUE <<
+Venue
+Estadio Azteca, Mexico City                                         19
+Jalisco, Guadalajara                                                15
+Nou Camp - Estadio Leï¿½n, Leon                                     11
+Al Bayt Stadium, Al Khor                                            10
+Lusail Iconic Stadium, Lusail                                       10
+El Monumental - Estadio Monumental Antonio Vespuci, Buenos Aires    10
+Wembley Stadium, London                                             10
+Estadio Centenario, Montevideo                                      10
+Nacional, Santiago De Chile                                         10
+Parc des Princes, Paris                                              9
+Stade de France, Paris                                               9
+Nelson Mandela Bay Stadium, Port Elizabeth                           9
+Ahmed bin Ali Stadium, Umm al-Afā'ī                                  8
+Rose Bowl, Los Angeles                                               8
+Khalifa International Stadium, Doha                                  8
+Cape Town Stadium, Cape Town                                         8
+Cuauhtemoc, Puebla                                                   8
+Maracanï¿½ - Estï¿½dio Jornalista Mï¿½rio Filho, Rio De Janeiro      8
+Rasunda Stadium, Solna                                               8
+Estadio Olï¿½mpico Chateau Carreras, Cordoba                         8
+Name: count, dtype: int64
+
+>> OFFICIALS <<
+Officials
+NaN                                                                                                                              259
+Michael Oliver (Referee) · Stuart Burt (AR1) · Simon Bennett (AR2) · Maguette Ndiaye (4th) · Jérôme Brisard (VAR)                  2
+Ravshan Irmatov (Referee) · Abdukhamidullo Rasulov (AR1) · Bahadır Koçkarov (AR2) · Alioum Alioum (4th)                            2
+Andrés Cunha (Referee) · Nicolás Tarán (AR1) · Mauricio Espinosa (AR2) · Julio Bascuñán (4th) · Mauro Vigliano (VAR)               2
+Elias V. Jacome Guerrero (Referee) · Pierluigi Magni (AR1) · Juan Loustau (AR2)                                                    2
+Jonas Eriksson (Referee) · Mathias Klasenius (AR1) · Daniel Wärnmark (AR2) · Svein Oddvar Moen (4th)                               2
+Wilton Sampaio (Referee) · Bruno Boschilia (AR1) · Bruno Pires (AR2) · Mohammed Abdulla Hassan (4th) · Nicolás Gallo (VAR)         2
+Vincent Mauro (Referee) · Alan Snoddy (AR1) · George Courtney (AR2)                                                                2
+Szymon Marciniak (Referee) · Paweł Sokolnicki (AR1) · Tomasz Listkiewicz (AR2) · Ryūji Satō (4th) · Clément Turpin (VAR)           2
+Daniele Orsato (Referee) · Ciro Carbone (AR1) · Alessandro Giallatini (AR2) · István Kovács (4th) · Massimiliano Irrati (VAR)      2
+Mark Geiger (Referee) · Sean Hurd (AR1) · Joe Fletcher (AR2) · Alireza Faghani (4th)                                               2
+Clément Turpin (Referee) · Nicolas Danos (AR1) · Cyril Gringore (AR2) · István Kovács (4th) · Jérôme Brisard (VAR)                 2
+Enrique Osses (Referee) · Carlos Astroza (AR1) · Sergio Román (AR2) · Alioum Alioum (4th)                                          2
+Nicola Rizzoli (Referee) · Renato Faverani (AR1) · Andrea Stefani (AR2) · Svein Oddvar Moen (4th)                                  2
+Marco Antonio Rodríguez (Referee) · Marvin Torrentera (AR1) · Marcos Quintero (AR2) · Mark Geiger (4th)                            2
+Malang Diédhiou (Referee) · Djibril Camara (AR1) · El Hadji Malick Samba (AR2) · Bamlak Tessema (4th) · Clément Turpin (VAR)       2
+Howard Webb (Referee) · Michael Mullarkey (AR1) · Darren Cann (AR2) · Víctor Carrillo (4th)                                        2
+Björn Kuipers (Referee) · Sander van Roekel (AR1) · Erwin Zeinstra (AR2) · Svein Oddvar Moen (4th)                                 2
+Alexis Ponnet (Referee) · Walter Eschweiler (AR1) · Mario Rubio Vazquez (AR2)                                                      2
+Sergio Gonella (Referee) · Ramon Barreto Ruiz (AR1) · Erich Linemayr (AR2)                                                         2
+Name: count, dtype: int64
+
+>> ROUND <<
+Round
+Group stage             596
+Round of 16              97
+Quarter-finals           71
+First round              49
+Semi-finals              40
+First group stage        37
+Second round             24
+Final                    22
+Third-place match        20
+Second group stage       12
+Final stage               6
+Group stage play-off      5
+Name: count, dtype: int64
+
+>> DATE <<
+Date
+1934-05-27    8
+1958-06-15    8
+1958-06-08    8
+1958-06-11    7
+1938-06-05    6
+1966-07-13    5
+1974-06-18    5
+1970-06-07    5
+2022-11-27    5
+1950-07-02    5
+1962-06-07    4
+1962-06-06    4
+1966-07-16    4
+1962-05-31    4
+1966-07-15    4
+1966-07-23    4
+1962-06-02    4
+1962-06-03    4
+1962-05-30    4
+1966-07-19    4
+Name: count, dtype: int64
+
+>> SCORE <<
+Score
+1–0    121
+2–1    109
+1–1     77
+2–0     73
+0–0     67
+0–1     66
+3–1     53
+1–2     46
+0–2     40
+3–0     36
+3–2     32
+2–2     31
+4–1     25
+0–3     21
+4–0     20
+1–3     17
+4–2     15
+2–3     11
+6–1     11
+5–0      7
+Name: count, dtype: int64
+
+>> REFEREE <<
+Referee
+NaN                   259
+Néstor Pitana           9
+Joel Quiniou            8
+Benjamin Griffiths      7
+Juan Gardeazabal        7
+Jean Langenus           7
+Björn Kuipers           7
+Jamal Al Sharif         6
+Ravshan Irmatov         6
+Sandro Ricci            6
+Mark Geiger             6
+Arthur Ellis            6
+Nikolaj Latychev        6
+Abraham Klein           6
+César Arturo Ramos      6
+Alireza Faghani         6
+Ivan Eklind             6
+Cüneyt Çakιr            6
+Szymon Marciniak        6
+Ramon Barreto Ruiz      5
+Name: count, dtype: int64
+
+>> NOTES <<
+Notes
+NaN                                                         905
+Required Extra Time                                          39
+Argentina won on penalty kicks following extra time           6
+Croatia won on penalty kicks following extra time             4
+West Germany won on penalty kicks following extra time        3
+Brazil won on penalty kicks following extra time              3
+France won on penalty kicks following extra time              2
+Morocco won on penalty kicks following extra time             1
+Netherlands won on penalty kicks following extra time         1
+Russia won on penalty kicks following extra time              1
+England won on penalty kicks following extra time             1
+Costa Rica won on penalty kicks following extra time          1
+Italy won on penalty kicks following extra time               1
+Portugal won on penalty kicks following extra time            1
+Uruguay won on penalty kicks following extra time             1
+Paraguay won on penalty kicks following extra time            1
+Ukraine won on penalty kicks following extra time             1
+Germany won on penalty kicks following extra time             1
+Spain won on penalty kicks following extra time               1
+Korea Republic won on penalty kicks following extra time      1
+Name: count, dtype: int64
+
+>> HOST <<
+Host
+Germany                  105
+Brazil                    87
+Mexico                    85
+France                    82
+Italy                     71
+Qatar                     66
+South Africa              65
+Korea Republic, Japan     65
+Russia                    65
+Spain                     53
+United States             52
+Argentina                 39
+Sweden                    35
+England                   33
+Chile                     32
+Switzerland               26
+Uruguay                   18
+Name: count, dtype: int64
+
+>> YEAR <<
+Year
+2022    66
+2006    66
+2018    65
+2014    65
+2010    65
+2002    65
+1998    64
+1990    54
+1982    53
+1994    52
+1986    52
+1978    39
+1974    39
+1958    35
+1970    33
+1966    33
+1962    32
+1954    26
+1950    22
+1938    18
+Name: count, dtype: int64
+
+>> HOME_GOAL <<
+home_goal
+NaN                                                            251
+Michael Ballack · 75                                             2
+Salem Al-Dawsari · 90+5                                          2
+Lee Jung-soo · 7|Park Ji-sung · 52                               2
+James Rodríguez · 64|Juan Quintero · 70                          2
+Marco Reus · 48|Toni Kroos · 90+5                                2
+Hwangbo Kwan · 43                                                2
+Marc Degryse · 53|Michel De Wolf · 64                            2
+Mario Kempes · 38|Mario Kempes · 105|Daniel Bertoni · 115        2
+Sergio Ahumada · 69                                              2
+Jairzinho · 59                                                   2
+Gérard Hausser · 62                                              2
+Daizen Maeda · 43                                                1
+Vinicius Júnior · 7|Richarlison · 29|Lucas Paquetá · 36          1
+Olivier Giroud · 44|Kylian Mbappé · 74|Kylian Mbappé · 90+1      1
+Jordan Henderson · 39|Harry Kane · 45+3|Bukayo Saka · 57         1
+Memphis · 10|Daley Blind · 45+1|Denzel Dumfries · 81             1
+Stan Mortensen · 39|Wilf Mannion · 51                            1
+Thomas Meunier · 4|Eden Hazard · 82                              1
+Lionel Messi · 35|Julián Álvarez · 57                            1
+Name: count, dtype: int64
+
+>> AWAY_GOAL <<
+away_goal
+NaN                                                                                                                                      400
+Gervinho · 73                                                                                                                              2
+Ola Toivonen · 32                                                                                                                          2
+Keysher Fuller · 81                                                                                                                        2
+Aurélien Tchouaméni · 17|Olivier Giroud · 78                                                                                               2
+Míchel · 23|Míchel · 61|Míchel · 81                                                                                                        2
+Dick Nanninga · 82                                                                                                                         2
+Martin Hoffmann · 55                                                                                                                       2
+Enrique Borja · 48                                                                                                                         2
+Marcus Rashford · 50|Phil Foden · 52|Marcus Rashford · 68                                                                                  1
+Strahinja Pavlović · 45+1|Sergej Milinković-Savić · 45+3|Aleksandar Mitrović · 53                                                          1
+Mohammed Salisu · 24|Kudus Mohammed · 34|Kudus Mohammed · 68                                                                               1
+Romain Saïss · 73|Zakaria Aboukhlal · 90+2                                                                                                 1
+Alphonso Davies · 2                                                                                                                        1
+Niclas Füllkrug · 83                                                                                                                       1
+Mitchell Duke · 23                                                                                                                         1
+Theodor Wagner · 25|Alfred Körner · 26|Theodor Wagner · 27|Ernst Ocwirk · 32|Alfred Körner · 34|Theodor Wagner · 53|Erich Probst · 76      1
+Mohamed Salah · 22                                                                                                                         1
+Henri Isemborghs · 38                                                                                                                      1
+Arne Nyberg · 1                                                                                                                            1
+Name: count, dtype: int64
+
+>> HOME_GOAL_LONG <<
+home_goal_long
+NaN                                                                                                                                                                        251
+['64&rsquor;|1:0|James Rodríguez|Assist:|Juan Cuadrado', '70&rsquor;|2:0|Juan Quintero|Assist:|Teófilo Gutiérrez']                                                           2
+['48&rsquor;|1:1|Marco Reus|Assist:|Mario Gómez', '90+5&rsquor;|2:1|Toni Kroos|Assist:|Marco Reus']                                                                          2
+['75&rsquor;|1:0|Michael Ballack']                                                                                                                                           2
+['7&rsquor;|1:0|Lee Jung-soo', '52&rsquor;|2:0|Park Ji-sung']                                                                                                                2
+['43&rsquor;|1:1|Hwangbo Kwan']                                                                                                                                              2
+['53&rsquor;|1:0|Marc Degryse', '64&rsquor;|2:0|Michel De Wolf']                                                                                                             2
+['38&rsquor;|1:0|Mario Kempes', '105&rsquor;|2:1|Mario Kempes', '115&rsquor;|3:1|Daniel Bertoni']                                                                            2
+['69&rsquor;|1:1|Sergio Ahumada']                                                                                                                                            2
+['59&rsquor;|1:0|Jairzinho']                                                                                                                                                 2
+['62&rsquor;|1:1|Gérard Hausser']                                                                                                                                            2
+['7&rsquor;|1:0|Vinicius Júnior|Assist:|Raphinha', '29&rsquor;|3:0|Richarlison|Assist:|Thiago Silva', '36&rsquor;|4:0|Lucas Paquetá|Assist:|Vinicius Júnior']                1
+['44&rsquor;|1:0|Olivier Giroud|Assist:|Kylian Mbappé', '74&rsquor;|2:0|Kylian Mbappé|Assist:|Ousmane Dembélé', '90+1&rsquor;|3:0|Kylian Mbappé|Assist:|Marcus Thuram']      1
+['39&rsquor;|1:0|Jordan Henderson|Assist:|Jude Bellingham', '45+3&rsquor;|2:0|Harry Kane|Assist:|Phil Foden', '57&rsquor;|3:0|Bukayo Saka|Assist:|Phil Foden']               1
+['10&rsquor;|1:0|Memphis|Assist:|Denzel Dumfries', '45+1&rsquor;|2:0|Daley Blind|Assist:|Denzel Dumfries', '81&rsquor;|3:1|Denzel Dumfries|Assist:|Daley Blind']             1
+['35&rsquor;|1:0|Lionel Messi|Assist:|Nicolás Otamendi', '57&rsquor;|2:0|Julián Álvarez']                                                                                    1
+['39&rsquor;|1:0|Stan Mortensen', '51&rsquor;|2:0|Wilf Mannion']                                                                                                             1
+['68&rsquor;|1:1|Ivan Perišić|Assist:|Šime Vrsaljko', '109&rsquor;|2:1|Mario Mandžukić|Assist:|Ivan Perišić']                                                                1
+['11&rsquor;|1:0|Pál Teleki', '31&rsquor;|2:0|Géza Toldi', '53&rsquor;|3:2|Jenő Vincze', '61&rsquor;|4:2|Géza Toldi']                                                        1
+['27&rsquor;|1:1|Kim Young-gwon', '90+1&rsquor;|2:1|Hwang Hee-chan|Assist:|Son Heung-min']                                                                                   1
+Name: count, dtype: int64
+
+>> AWAY_GOAL_LONG <<
+away_goal_long
+NaN                                                                                                                                                                                                                                  400
+['73&rsquor;|2:1|Gervinho']                                                                                                                                                                                                            2
+['32&rsquor;|0:1|Ola Toivonen|Assist:|Viktor Claesson']                                                                                                                                                                                2
+['81&rsquor;|0:1|Keysher Fuller|Assist:|Yeltsin Tejeda']                                                                                                                                                                               2
+['17&rsquor;|0:1|Aurélien Tchouaméni|Assist:|Antoine Griezmann', '78&rsquor;|1:2|Olivier Giroud|Assist:|Antoine Griezmann']                                                                                                            2
+['23&rsquor;|0:1|Míchel', '61&rsquor;|1:2|Míchel', '81&rsquor;|1:3|Míchel']                                                                                                                                                            2
+['82&rsquor;|1:1|Dick Nanninga']                                                                                                                                                                                                       2
+['55&rsquor;|0:1|Martin Hoffmann']                                                                                                                                                                                                     2
+['48&rsquor;|0:1|Enrique Borja']                                                                                                                                                                                                       2
+['50&rsquor;|0:1|Marcus Rashford', '52&rsquor;|0:2|Phil Foden|Assist:|Harry Kane', '68&rsquor;|0:3|Marcus Rashford|Assist:|Kalvin Phillips']                                                                                           1
+['45+1&rsquor;|1:1|Strahinja Pavlović|Assist:|Dušan Tadić', '45+3&rsquor;|1:2|Sergej Milinković-Savić|Assist:|Andrija Živković', '53&rsquor;|1:3|Aleksandar Mitrović|Assist:|Andrija Živković']                                        1
+['24&rsquor;|0:1|Mohammed Salisu', '34&rsquor;|0:2|Kudus Mohammed|Assist:|Jordan Ayew', '68&rsquor;|2:3|Kudus Mohammed|Assist:|Gideon Mensah']                                                                                         1
+['73&rsquor;|0:1|Romain Saïss|Assist:|Abdelhamid Sabiri', '90+2&rsquor;|0:2|Zakaria Aboukhlal|Assist:|Hakim Ziyech']                                                                                                                   1
+['2&rsquor;|0:1|Alphonso Davies|Assist:|Tajon Buchanan']                                                                                                                                                                               1
+['83&rsquor;|1:1|Niclas Füllkrug|Assist:|Jamal Musiala']                                                                                                                                                                               1
+['23&rsquor;|0:1|Mitchell Duke|Assist:|Craig Goodwin']                                                                                                                                                                                 1
+['25&rsquor;|3:1|Theodor Wagner', '26&rsquor;|3:2|Alfred Körner', '27&rsquor;|3:3|Theodor Wagner', '32&rsquor;|3:4|Ernst Ocwirk', '34&rsquor;|3:5|Alfred Körner', '53&rsquor;|4:6|Theodor Wagner', '76&rsquor;|5:7|Erich Probst']      1
+['22&rsquor;|0:1|Mohamed Salah|Assist:|Abdallah Said']                                                                                                                                                                                 1
+['38&rsquor;|2:1|Henri Isemborghs']                                                                                                                                                                                                    1
+['1&rsquor;|0:1|Arne Nyberg']                                                                                                                                                                                                          1
+Name: count, dtype: int64
+
+>> HOME_OWN_GOAL <<
+home_own_goal
+NaN                             939
+Carlos Gamarra (OG) · 3           2
+Manuel Neuer (OG) · 70            1
+Nayef Aguerd (OG) · 40            1
+Sergei Ignashevich (OG) · 12      1
+Yassine Meriah (OG) · 33          1
+Denis Cheryshev (OG) · 23         1
+Mario Mandžukić (OG) · 18         1
+Ahmed Fathy (OG) · 47             1
+Aziz Behich (OG) · 80             1
+Joseph Yobo (OG) · 90+2           1
+Oghenekaro Etebo (OG) · 32        1
+Noel Valladares (OG) · 48         1
+Sead Kolašinac (OG) · 3           1
+Park Chu-young (OG) · 17          1
+John Boye (OG) · 31               1
+Daniel Agger (OG) · 46            1
+Petit (OG) · 60                   1
+Brent Sancho (OG) · 25            1
+Jorge Costa (OG) · 29             1
+Name: count, dtype: int64
+
+>> AWAY_OWN_GOAL <<
+away_own_goal
+NaN                             962
+Enzo Fernández (OG) · 77          1
+Fernandinho (OG) · 13             1
+Edson Álvarez (OG) · 74           1
+Yann Sommer (OG) · 90+3           1
+Thiago Cionek (OG) · 38           1
+Aziz Bouhaddouz (OG) · 90+5       1
+Marcelo (OG) · 11                 1
+Cristian Zaccardo (OG) · 27       1
+Carles Puyol (OG) · 10            1
+Jeff Agoos (OG) · 71              1
+Andoni Zubizarreta (OG) · 73      1
+Youssef Chippo (OG) · 45          1
+Cho Kwang-rae (OG) · 82           1
+Ernie Brandts (OG) · 18           1
+Roberto Perfumo (OG) · 35         1
+Jimmy Dickinson (OG) · 94         1
+Ernst Lörtscher (OG) · 22         1
+Name: count, dtype: int64
+
+>> HOME_PENALTY_GOAL <<
+home_penalty_goal
+NaN                                          862
+Harry Kane (P) · 54                            2
+Lionel Messi (P) · 23                          1
+Lionel Messi (P) · 34                          1
+Neymar (P) · 11                                1
+Bruno Fernandes (P) · 90+3                     1
+Cristiano Ronaldo (P) · 65                     1
+İlkay Gündoğan (P) · 33                        1
+Ferrán Torres (P) · 31                         1
+Lionel Messi (P) · 10                          1
+Antoine Griezmann (P) · 38                     1
+Antoine Griezmann (P) · 13                     1
+Gylfi Sigurðsson (P) · 76                      1
+Victor Moses (P) · 51                          1
+Salman Al-Faraj (P) · 45+6                     1
+Karim Ansarifard (P) · 90+3                    1
+Harry Kane (P) · 22|Harry Kane (P) · 45+1      1
+Eden Hazard (P) · 6                            1
+Andreas Granqvist (P) · 65                     1
+Ferjani Sassi (P) · 35                         1
+Name: count, dtype: int64
+
+>> AWAY_PENALTY_GOAL <<
+away_penalty_goal
+NaN                                               894
+Zinédine Zidane (P) · 33                            2
+Kylian Mbappé (P) · 80|Kylian Mbappé (P) · 118      1
+Robert Lewandowski (P) · 90+9                       1
+Lionel Messi (P) · 73                               1
+Mehdi Taremi (P) · 90+13                            1
+Gareth Bale (P) · 82                                1
+Enner Valencia (P) · 16                             1
+Harry Kane (P) · 57                                 1
+Artem Dzyuba (P) · 42                               1
+Andreas Granqvist (P) · 62                          1
+Carlos Vela (P) · 26                                1
+Mile Jedinak (P) · 38                               1
+Shinji Kagawa (P) · 6                               1
+Mohamed Salah (P) · 73                              1
+Mile Jedinak (P) · 62                               1
+Robin van Persie (P) · 3                            1
+James Rodríguez (P) · 80                            1
+Juan Cuadrado (P) · 17                              1
+Sofiane Feghouli (P) · 25                           1
+Name: count, dtype: int64
+
+>> HOME_PENALTY_MISS_LONG <<
+home_penalty_miss_long
+NaN                                                                        972
+['84&rsquor;|1:2|Harry Kane|Penalty Miss']                                   2
+['21&rsquor;|0:0|André Ayew|Penalty saved by Sergio Rochet']                 1
+['116&rsquor;|1:1|Luka Modrić|Penalty saved by Kasper Schmeichel']           1
+['41&rsquor;|0:1|Fahad Al Muwallad|Penalty saved by Essam El-Hadary']        1
+['64&rsquor;|1:1|Lionel Messi|Penalty saved by Hannes Þór Halldórsson']      1
+['45+1&rsquor;|0:0|Christian Cueva|Penalty Miss']                            1
+Name: count, dtype: int64
+
+>> AWAY_PENALTY_MISS_LONG <<
+away_penalty_miss_long
+NaN                                                                         970
+['39&rsquor;|0:0|Lionel Messi|Penalty saved by Wojciech Szczęsny|—']          1
+['45+1&rsquor;|1:0|Salem Al-Dawsari|Penalty saved by Wojciech Szczęsny']      1
+['10&rsquor;|0:0|Alphonso Davies|Penalty saved by Thibaut Courtois']          1
+['58&rsquor;|0:0|Robert Lewandowski|Penalty saved by Guillermo Ochoa']        1
+['90+3&rsquor;|2:1|Bryan Ruiz|Penalty Miss']                                  1
+['53&rsquor;|0:1|Cristiano Ronaldo|Penalty saved by Alireza Beiranvand']      1
+['83&rsquor;|2:0|Gylfi Sigurðsson|Penalty Miss']                              1
+['32&rsquor;|0:2|Karim Benzema|Penalty saved by Diego Benaglio']              1
+['120+2&rsquor;|1:1|Asamoah Gyan|Penalty Miss']                               1
+Name: count, dtype: int64
+
+>> HOME_PENALTY_SHOOTOUT_GOAL_LONG <<
+home_penalty_shootout_goal_long
+NaN                                                                                                                              945
+['2|1:1|Lionel Messi', '4|2:1|Paulo Dybala', '6|3:1|Leandro Paredes', '8|4:2|Gonzalo Montiel']                                     1
+['1|1:0|Nikola Vlašić', '3|2:0|Lovro Majer', '5|3:1|Luka Modrić', '7|4:2|Mislav Oršić']                                            1
+['5|1:2|Teun Koopmeiners', '7|2:3|Wout Weghorst', '9|3:3|Luuk de Jong']                                                            1
+['1|1:0|Abdelhamid Sabiri', '3|2:0|Hakim Ziyech', '7|3:0|Achraf Hakimi']                                                           1
+['5|1:2|Takuma Asano']                                                                                                             1
+['3|1:1|Alan Dzagoev', '7|2:2|Sergei Ignashevich', '9|3:3|Daler Kuzyaev']                                                          1
+['1|1:0|Radamel Falcao', '3|2:1|Juan Cuadrado', '5|3:2|Luis Muriel']                                                               1
+['1|1:0|Andrés Iniesta', '3|2:1|Gerard Piqué', '7|3:3|Sergio Ramos']                                                               1
+['4|1:1|Andrej Kramarić', '6|2:2|Luka Modrić', '10|3:2|Ivan Rakitić']                                                              1
+['3|1:1|Arjen Robben', '7|2:3|Dirk Kuyt']                                                                                          1
+['2|1:1|Robin van Persie', '4|2:1|Arjen Robben', '6|3:2|Wesley Sneijder', '8|4:3|Dirk Kuyt']                                       1
+['1|1:0|Celso Borges', '3|2:1|Bryan Ruiz', '5|3:2|Giancarlo González', '7|4:3|Joel Campbell', '9|5:3|Michael Umaña']               1
+['1|1:0|David Luiz', '5|2:0|Marcelo', '9|3:2|Neymar']                                                                              1
+['1|1:0|Diego Forlán', '3|2:1|Mauricio Victorino', '5|3:2|Andrés Scotti', '9|4:2|Sebastián Abreu']                                 1
+['1|1:0|Édgar Barreto', '3|2:1|Lucas Barrios', '5|3:2|Cristian Riveros', '7|4:2|Nelson Valdez', '9|5:3|Óscar Cardozo']             1
+['1|1:0|Andrea Pirlo', '3|2:1|Marco Materazzi', '5|3:1|Daniele De Rossi', '7|4:2|Alessandro Del Piero', '9|5:3|Fabio Grosso']      1
+['4|1:1|Owen Hargreaves']                                                                                                          1
+['1|1:0|Oliver Neuville', '3|2:1|Michael Ballack', '5|3:1|Lukas Podolski', '7|4:2|Tim Borowski']                                   1
+['2|1:1|Fernando Hierro', '4|2:2|Rubén Baraja', '6|3:3|Xavi']                                                                      1
+Name: count, dtype: int64
+
+>> AWAY_PENALTY_SHOOTOUT_GOAL_LONG <<
+away_penalty_shootout_goal_long
+NaN                                                                                                                    945
+['1|0:1|Kylian Mbappé', '7|3:2|Randal Kolo Muani']                                                                       1
+['4|2:1|Casemiro', '6|3:2|Pedro']                                                                                        1
+['2|0:1|Lionel Messi', '4|0:2|Leandro Paredes', '6|1:3|Gonzalo Montiel', '10|3:4|Lautaro Martínez']                      1
+['2|0:1|Nikola Vlašić', '4|0:2|Marcelo Brozović', '8|1:3|Mario Pašalić']                                                 1
+['2|0:1|Marcelo Brozović', '6|1:2|Luka Modrić', '8|2:3|Domagoj Vida', '10|3:4|Ivan Rakitić']                             1
+['2|1:1|Harry Kane', '4|2:2|Marcus Rashford', '8|3:3|Kieran Trippier', '10|3:4|Eric Dier']                               1
+['2|1:1|Fyodor Smolov', '4|2:2|Sergei Ignashevich', '6|2:3|Aleksandr Golovin', '8|3:4|Denis Cheryshev']                  1
+['3|0:1|Simon Kjær', '5|1:2|Michael Krohn-Dehli']                                                                        1
+['2|0:1|Lionel Messi', '4|1:2|Ezequiel Garay', '6|1:3|Sergio Agüero', '8|2:4|Maxi Rodríguez']                            1
+['1|0:1|Celso Borges', '5|2:2|Giancarlo González', '7|3:3|Christian Bolaños']                                            1
+['2|1:1|Kostas Mitroglou', '4|2:2|Lazaros Christodoulopoulos', '6|3:3|José Holebas']                                     1
+['6|2:1|Charles Aránguiz', '8|2:2|Marcelo Díaz']                                                                         1
+['2|1:1|Asamoah Gyan', '4|2:2|Stephen Appiah']                                                                           1
+['2|1:1|Yasuhito Endō', '4|2:2|Makoto Hasebe', '8|4:3|Keisuke Honda']                                                    1
+['2|1:1|Sylvain Wiltord', '6|3:2|Éric Abidal', '8|4:3|Willy Sagnol']                                                     1
+['1|0:1|Simão Sabrosa', '7|1:2|Hélder Postiga', '9|1:3|Cristiano Ronaldo']                                               1
+['2|1:1|Julio Ricardo Cruz', '6|3:2|Maxi Rodríguez']                                                                     1
+['3|0:1|Artem Milevskiy', '5|0:2|Serhiy Rebrov', '7|0:3|Oleh Husyev']                                                    1
+['1|0:1|Hwang Sun-hong', '3|1:2|Park Ji-sung', '5|2:3|Seol Ki-hyeon', '7|3:4|Ahn Jung-hwan', '9|3:5|Hong Myung-bo']      1
+Name: count, dtype: int64
+
+>> HOME_PENALTY_SHOOTOUT_MISS_LONG <<
+home_penalty_shootout_miss_long
+NaN                                                                                 955
+['1|0:0|Virgil van Dijk', '3|0:1|Steven Berghuis']                                    1
+['5|2:0|Badr Banoun']                                                                 1
+['1|0:0|Takumi Minamino', '3|0:1|Kaoru Mitoma', '7|1:2|Maya Yoshida']                 1
+['1|0:0|Fyodor Smolov', '5|1:1|Mário Fernandes']                                      1
+['7|3:2|Mateus Uribe', '9|3:3|Carlos Bacca']                                          1
+['5|2:2|Koke', '9|3:4|Iago Aspas']                                                    1
+['2|0:0|Milan Badelj', '8|2:2|Josip Pivarić']                                         1
+['1|0:0|Ron Vlaar', '5|1:2|Wesley Sneijder']                                          1
+['3|1:0|Willian', '7|2:1|Hulk']                                                       1
+['7|3:2|Maxi Pereira']                                                                1
+['2|0:1|Frank Lampard', '6|1:1|Steven Gerrard', '8|1:2|Jamie Carragher']              1
+['2|0:0|Marco Streller', '4|0:1|Tranquillo Barnetta', '6|0:2|Ricardo Cabanas']        1
+['8|3:4|Joaquín']                                                                     1
+['6|2:1|Juanfran', '8|2:1|Juan Carlos Valerón']                                       1
+['4|1:1|Demetrio Albertini', '10|3:4|Luigi Di Biagio']                                1
+['3|1:1|Hernán Crespo']                                                               1
+['2|0:0|Márcio Santos']                                                               1
+['8|3:3|Dan Petrescu', '12|4:5|Miodrag Belodedici']                                   1
+['1|0:0|Alberto García Aspe', '3|0:0|Marcelino Bernal', '5|0:1|Jorge Rodríguez']      1
+Name: count, dtype: int64
+
+>> AWAY_PENALTY_SHOOTOUT_MISS_LONG <<
+away_penalty_shootout_miss_long
+NaN                                                                             949
+['3|1:1|Kingsley Coman', '5|2:1|Aurélien Tchouaméni']                             1
+['2|1:0|Rodrygo', '8|4:2|Marquinhos']                                             1
+['8|2:3|Enzo Fernández']                                                          1
+['2|1:0|Pablo Sarabia', '4|2:0|Carlos Soler', '6|2:0|Sergio Busquets']            1
+['6|1:2|Marko Livaja']                                                            1
+['4|1:1|Mateo Kovačić']                                                           1
+['6|3:2|Jordan Henderson']                                                        1
+['1|0:0|Christian Eriksen', '7|2:2|Lasse Schöne', '9|2:2|Nicolai Jørgensen']      1
+['3|1:1|Bryan Ruiz', '9|4:3|Michael Umaña']                                       1
+['8|4:3|Theofanis Gekas']                                                         1
+['2|1:0|Mauricio Pinilla', '4|1:0|Alexis Sánchez', '10|3:2|Gonzalo Jara']         1
+['6|3:2|John Mensah', '8|3:2|Dominic Adiyiah']                                    1
+['6|3:2|Yūichi Komano']                                                           1
+['4|2:1|David Trezeguet']                                                         1
+['3|0:1|Hugo Viana', '5|1:1|Petit']                                               1
+['4|2:1|Roberto Ayala', '8|4:2|Esteban Cambiasso']                                1
+['1|0:0|Andriy Shevchenko']                                                       1
+['3|1:1|Matt Holland', '5|2:1|David Connolly', '7|2:1|Kevin Kilbane']             1
+['6|3:2|Phillip Cocu', '8|4:2|Ronald de Boer']                                    1
+Name: count, dtype: int64
+
+>> HOME_RED_CARD <<
+home_red_card
+NaN                       928
+Paulo Bento · 90+11         1
+Wayne Hennessey · 86        1
+Carlos Sánchez · 3          1
+Antonio Valencia · 50       1
+Claudio Marchisio · 59      1
+Ante Rebić · 89             1
+Alex Song · 40              1
+Maxi Pereira · 90+4         1
+Luis Suárez · 120+1         1
+Yoann Gourcuff · 25         1
+Nicolás Lodeiro · 81        1
+Wayne Rooney · 62           1
+Marco Materazzi · 50        1
+Tomáš Ujfaluši · 65         1
+Daniele De Rossi · 28       1
+Rafael Márquez · 88         1
+João Pinto · 27             1
+Nastja Čeh · 81             1
+Thierry Henry · 25          1
+Name: count, dtype: int64
+
+>> AWAY_RED_CARD <<
+away_red_card
+NaN                                         925
+Michael Lang · 90+3                           1
+Steven Defour · 44                            1
+Pepe · 37                                     1
+Ricardo Costa · 89                            1
+Harry Kewell · 24                             1
+Tim Cahill · 56                               1
+Zinédine Zidane · 110                         1
+Pablo Mastroeni · 45                          1
+Mateja Kežman · 65                            1
+Vladyslav Vashchuk · 47                       1
+Ronaldinho · 57                               1
+Roberto Acuña · 90+2                          1
+Shao Jiayi · 58                               1
+David Beckham · 47                            1
+Ramón Ramírez · 89                            1
+Rigobert Song · 51|Lauren · 88                1
+Pável Pardo · 28                              1
+Miklos Molnar · 66|Morten Wieghorst · 85      1
+Mohammed Al Khilaiwi · 19                     1
+Name: count, dtype: int64
+
+>> HOME_YELLOW_RED_CARD <<
+home_yellow_red_card
+NaN                                      955
+Jérôme Boateng · 82                        2
+Denzel Dumfries · 120+3                    1
+Walid Cheddira · 90+3                      1
+Vincent Aboubakar · 90+3                   1
+Óscar Duarte · 66                          1
+John Heitinga · 109                        1
+Marco Estrada · 37                         1
+Kaká · 88                                  1
+Miroslav Klose · 37                        1
+Abdelkader Ghezzal · 73                    1
+Aleksandar Luković · 74                    1
+Nicolás Lodeiro · 81                       1
+Costinha · 45+1|Deco · 78                  1
+Jan Polák · 45+2                           1
+Dario Šimić · 85|Josip Šimunić · 90+3      1
+Cyril Domoraud · 90+2                      1
+Avery John · 46                            1
+Beto · 66                                  1
+Patrick Suffo · 77                         1
+Name: count, dtype: int64
+
+>> AWAY_YELLOW_RED_CARD <<
+away_yellow_red_card
+NaN                                                       948
+Igor Smolnikov · 36                                         1
+Kostas Katsouranis · 38                                     1
+Wilson Palacios · 43                                        1
+Antar Yahia · 90+3                                          1
+Khalid Boulahrouz · 63|Giovanni van Bronckhorst · 90+5      1
+Teddy Lučić · 35                                            1
+Ziad Jaziri · 45+1                                          1
+Brett Emerton · 87                                          1
+Luis Ernesto Pérez · 61                                     1
+Albert Nađ · 45+1                                           1
+Eddie Pope · 47                                             1
+André Macanga · 79                                          1
+Radosław Sobolewski · 75                                    1
+Jean-Paul Abalo · 53                                        1
+Francesco Totti · 103                                       1
+Carlos Paredes · 22                                         1
+Carsten Ramelow · 40                                        1
+Salif Diao · 80                                             1
+Alpay Özalan · 86|Hakan Ünsal · 90+4                        1
+Name: count, dtype: int64
+
+>> HOME_YELLOW_CARD_LONG <<
+home_yellow_card_long
+NaN                                                                                                                                                                                                                                                                348
+['83&rsquor;|0:1|Ricardo Carvalho']                                                                                                                                                                                                                                  2
+['44&rsquor;|0:0|Miki Yamane', '84&rsquor;|0:1|Ko Itakura', '90+3&rsquor;|0:1|Wataru Endo']                                                                                                                                                                          2
+['90&rsquor;|1:2|Harry Maguire']                                                                                                                                                                                                                                     2
+['19&rsquor;|1:0|Steven Gerrard', '63&rsquor;|1:0|Peter Crouch']                                                                                                                                                                                                     2
+['71&rsquor;|1:1|Jérôme Boateng']                                                                                                                                                                                                                                    2
+['71&rsquor;|0:0|Michael Ballack', '85&rsquor;|1:0|Oliver Neuville']                                                                                                                                                                                                 2
+['28&rsquor;|0:1|Chung Hae-won', '51&rsquor;|1:1|Yoon Deok-yeo', '68&rsquor;|1:2|Hwangbo Kwan']                                                                                                                                                                      2
+['34&rsquor;|0:0|Andrzej Pałasz']                                                                                                                                                                                                                                    2
+['40&rsquor;|1:0|Osvaldo Ardiles', '93&rsquor;|1:1|Omar Larrosa']                                                                                                                                                                                                    2
+['56&rsquor;|0:1|Leonardo Véliz', '60&rsquor;|0:1|Guillermo Páez']                                                                                                                                                                                                   2
+['1&rsquor;|0:0|Franz Beckenbauer']                                                                                                                                                                                                                                  2
+['32&rsquor;|0:0|Aurélien Tchouaméni']                                                                                                                                                                                                                               1
+['60&rsquor;|2:0|Teun Koopmeiners', '87&rsquor;|3:1|Frenkie de Jong']                                                                                                                                                                                                1
+['36&rsquor;|1:1|Lee Kangin', '90+2&rsquor;|2:1|Hwang Hee-chan']                                                                                                                                                                                                     1
+['86&rsquor;|0:2|Kamaldeen Sulemana', '90+9&rsquor;|0:2|Alidu Seidu']                                                                                                                                                                                                1
+['6&rsquor;|0:0|Nouhou Tolo', '28&rsquor;|0:0|Pierre Kunde', '33&rsquor;|0:0|Collins Fai', '81&rsquor;|0:0|Vincent Aboubakar']                                                                                                                                       1
+['60&rsquor;|0:0|Romeo Benetti']                                                                                                                                                                                                                                     1
+['47&rsquor;|2:2|Sergej Milinković-Savić', '56&rsquor;|2:3|Strahinja Pavlović', '66&rsquor;|2:3|Predrag Rajković', '81&rsquor;|2:3|Nemanja Gudelj', '82&rsquor;|2:3|Aleksandar Mitrović', '90+5&rsquor;|2:3|Nikola Milenković', '90+10&rsquor;|2:3|Saša Lukić']      1
+['7&rsquor;|0:1|Junior Hoilett', '26&rsquor;|0:2|Jonathan Osorio', '45+2&rsquor;|1:2|Sam Adekugbe', '84&rsquor;|1:2|Steven Vitória']                                                                                                                                 1
+Name: count, dtype: int64
+
+>> AWAY_YELLOW_CARD_LONG <<
+away_yellow_card_long
+NaN                                                                                                                                                                             339
+['1&rsquor;|0:0|Francis Lee']                                                                                                                                                     3
+['52&rsquor;|1:1|Albin Ekdal', '90+7&rsquor;|2:1|Seb Larsson']                                                                                                                    2
+['90+4&rsquor;|1:0|Lee Min-sung']                                                                                                                                                 2
+['22&rsquor;|1:0|Nelson Valdez']                                                                                                                                                  2
+['56&rsquor;|2:0|Vasilis Torosidis']                                                                                                                                              2
+['87&rsquor;|0:1|Louis Saha']                                                                                                                                                     2
+['55&rsquor;|0:0|Didier Zokora', '90&rsquor;|2:1|Cheick Tioté']                                                                                                                   2
+['41&rsquor;|0:0|Anthony Contreras', '62&rsquor;|0:0|Celso Borges', '70&rsquor;|0:0|Francisco Calvo']                                                                             2
+['43&rsquor;|0:1|Antoine Griezmann', '47&rsquor;|0:1|Ousmane Dembélé', '82&rsquor;|1:2|Theo Hernández']                                                                           2
+['39&rsquor;|0:0|Choi Soon-ho']                                                                                                                                                   2
+['40&rsquor;|0:0|Ibrahim Aoudou', '80&rsquor;|0:0|Roger Milla']                                                                                                                   2
+['15&rsquor;|0:0|Ruud Krol', '94&rsquor;|1:1|Wim Suurbier', '96&rsquor;|1:1|Johan Neeskens']                                                                                      2
+['1&rsquor;|0:0|Andranik Eskandarian']                                                                                                                                            2
+['65&rsquor;|0:1|Gerd Kische']                                                                                                                                                    2
+['76&rsquor;|3:0|Kalidou Koulibaly']                                                                                                                                              1
+['15&rsquor;|0:0|Jackson Irvine', '38&rsquor;|1:0|Miloš Degenek']                                                                                                                 1
+['19&rsquor;|0:0|Darwin Núñez', '60&rsquor;|0:2|Luis Suárez', '87&rsquor;|0:2|Sebastián Coates', '90+10&rsquor;|0:2|Edinson Cavani', '90+10&rsquor;|0:2|José María Giménez']      1
+['7&rsquor;|0:0|Éder Militão', '85&rsquor;|0:0|Bruno Guimarães']                                                                                                                  1
+['1&rsquor;|0:0|Juan José Muñante']                                                                                                                                               1
+Name: count, dtype: int64
+
+>> HOME_SUBSTITUTE_IN_LONG <<
+home_substitute_in_long
+NaN                                                                                                                                                                                                                                                                                                                                         225
+['56&rsquor;|1:0|Stewart Downing|for Michael Owen', '83&rsquor;|1:0|Owen Hargreaves|for Joe Cole']                                                                                                                                                                                                                                            2
+['31&rsquor;|0:0|İlkay Gündoğan|for Sebastian Rudy', '46&rsquor;|0:1|Mario Gómez|for Julian Draxler', '87&rsquor;|1:1|Julian Brandt|for Jonas Hector']                                                                                                                                                                                        2
+['46&rsquor;|0:0|Takuma Asano|for Ayase Ueda', '46&rsquor;|0:0|Hiroki Ito|for Yuto Nagatomo', '62&rsquor;|0:0|Kaoru Mitoma|for Miki Yamane', '67&rsquor;|0:0|Junya Ito|for Ritsu Doan', '82&rsquor;|0:1|Takumi Minamino|for Yuki Soma']                                                                                                       2
+['62&rsquor;|0:1|Paulo Ferreira|for Miguel Monteiro', '68&rsquor;|0:1|Simão Sabrosa|for Pauleta', '75&rsquor;|0:1|Hélder Postiga|for Costinha']                                                                                                                                                                                               2
+['53&rsquor;|0:0|Juan Quintero|for Víctor Ibarbo', '72&rsquor;|2:0|Santiago Arias|for Pablo Armero', '79&rsquor;|2:1|Alexander Mejía|for Abel Aguilar']                                                                                                                                                                                       2
+['79&rsquor;|1:2|Raheem Sterling|for Bukayo Saka', '79&rsquor;|1:2|Mason Mount|for Jordan Henderson', '85&rsquor;|1:2|Marcus Rashford|for Phil Foden', '90+8&rsquor;|1:2|Jack Grealish|for John Stones']                                                                                                                                      2
+['74&rsquor;|2:0|Kim Nam-il|for Ki Sung-yueng', '87&rsquor;|2:0|Lee Seung-yeoul|for Park Chu-young', '90&rsquor;|2:0|Kim Jae-sung|for Lee Chung-yong']                                                                                                                                                                                        2
+['70&rsquor;|0:0|Oliver Bierhoff|for Miroslav Klose', '85&rsquor;|1:0|Jens Jeremies|for Bernd Schneider', '88&rsquor;|1:0|Gerald Asamoah|for Oliver Neuville']                                                                                                                                                                                2
+['52&rsquor;|1:1|Noh Soo-jin|for Chung Hae-won', '68&rsquor;|1:2|Chung Jong-soo|for Park Kyung-hoon']                                                                                                                                                                                                                                         2
+['46&rsquor;|0:0|Jan Ceulemans|for Marc Van Der Linden']                                                                                                                                                                                                                                                                                      2
+['25&rsquor;|0:0|Andrzej Szarmach|for Andrzej Iwan', '66&rsquor;|0:0|Marek Kusto|for Andrzej Pałasz']                                                                                                                                                                                                                                         2
+['65&rsquor;|1:0|Omar Larrosa|for Osvaldo Ardiles', '74&rsquor;|1:0|René Houseman|for Oscar Alberto Ortiz']                                                                                                                                                                                                                                   2
+['46&rsquor;|0:0|Guillermo Yávar|for Francisco Valdés', '67&rsquor;|0:1|Rogelio Farías']                                                                                                                                                                                                                                                      2
+['68&rsquor;|1:0|Roberto Miranda|for Tostão']                                                                                                                                                                                                                                                                                                 2
+['66&rsquor;|0:0|Abdessamad Ezzalzouli|for Sofiane Boufal', '82&rsquor;|0:0|Walid Cheddira|for Selim Amallah', '82&rsquor;|0:0|Abdelhamid Sabiri|for Youssef En-Nesyri', '82&rsquor;|0:0|Yahya Attiat Allah|for Noussair Mazraoui', '84&rsquor;|0:0|Jawad El Yamiq|for Nayef Aguerd', '120&rsquor;|0:0|Badr Banoun|for Azzedine Ounahi']      1
+['73&rsquor;|5:1|Cristiano Ronaldo|for Gonçalo Ramos', '74&rsquor;|5:1|Ricardo Horta|for João Félix', '74&rsquor;|5:1|Vitinha|for Otávio', '81&rsquor;|5:1|Rúben Neves|for Bernardo Silva', '87&rsquor;|5:1|Rafael Leão|for Bruno Fernandes']                                                                                                 1
+['64&rsquor;|1:1|Takuma Asano|for Daizen Maeda', '64&rsquor;|1:1|Kaoru Mitoma|for Yuto Nagatomo', '75&rsquor;|1:1|Hiroki Sakai|for Daichi Kamada', '87&rsquor;|1:1|Takumi Minamino|for Ritsu Doan', '106&rsquor;|1:1|Ao Tanaka|for Hidemasa Morita']                                                                                          1
+['63&rsquor;|4:0|Dani Alves|for Éder Militão', '72&rsquor;|4:0|Gleison Bremer|for Danilo', '72&rsquor;|4:0|Martinelli|for Vinicius Júnior', '80&rsquor;|4:1|Wéverton|for Alisson', '81&rsquor;|4:1|Rodrygo|for Neymar']                                                                                                                       1
+['65&rsquor;|1:0|Marcus Thuram|for Olivier Giroud', '79&rsquor;|1:0|Randal Kolo Muani|for Ousmane Dembélé']                                                                                                                                                                                                                                   1
+Name: count, dtype: int64
+
+>> AWAY_SUBSTITUTE_IN_LONG <<
+away_substitute_in_long
+NaN                                                                                                                                                                                                                                                                                                         218
+['65&rsquor;|0:0|Jewison Bennette|for Anthony Contreras', '65&rsquor;|0:0|Brandon Aguilera|for Gerson Torres', '89&rsquor;|0:1|Youstin Salas|for Celso Borges', '90+5&rsquor;|0:1|Daniel Chacón|for Joel Campbell']                                                                                           2
+['8&rsquor;|1:0|Aldo Bobadilla|for Justo Villar', '68&rsquor;|1:0|Nelson Cuevas|for Carlos Bonet', '82&rsquor;|1:0|Jorge Martín Núñez|for Delio Toledo']                                                                                                                                                      2
+['60&rsquor;|0:0|Didier Drogba|for Wilfried Bony', '67&rsquor;|1:0|Salomon Kalou|for Max Gradel', '73&rsquor;|2:0|Mathis Bolly|for Serey Die']                                                                                                                                                                2
+['54&rsquor;|0:0|Ahn Jung-hwan|for Hwang Sun-hong', '56&rsquor;|0:0|Lee Min-sung|for Choi Jin-cheul', '80&rsquor;|1:0|Seol Ki-hyeon|for Hong Myung-bo']                                                                                                                                                       2
+['46&rsquor;|1:0|Christos Patsatzoglou|for Giorgos Karagounis', '59&rsquor;|2:0|Dimitris Salpingidis|for Georgios Samaras', '61&rsquor;|2:0|Pantelis Kapetanos|for Angelos Charisteas']                                                                                                                       2
+['79&rsquor;|1:2|Kingsley Coman|for Ousmane Dembélé']                                                                                                                                                                                                                                                         2
+['74&rsquor;|1:1|Jimmy Durmaz|for Viktor Claesson', '78&rsquor;|1:1|John Guidetti|for Ola Toivonen', '90&rsquor;|1:1|Isaac Kiese Thelin|for Marcus Berg']                                                                                                                                                     2
+['69&rsquor;|0:1|Sylvain Wiltord|for Florent Malouda', '72&rsquor;|0:1|Sidney Govou|for Franck Ribéry', '85&rsquor;|0:1|Louis Saha|for Thierry Henry']                                                                                                                                                        2
+['76&rsquor;|1:2|Fernando Gómez Colomer|for Emilio Butragueño', '81&rsquor;|1:3|José Mari Bakero|for Roberto Fernández Bonillo']                                                                                                                                                                              2
+['46&rsquor;|0:0|Cho Min-kook|for Lee Young-jin', '62&rsquor;|1:0|Lee Tae-ho|for Noh Soo-jin']                                                                                                                                                                                                                2
+["46&rsquor;|0:0|Jean-Pierre Tokoto|for Jacques N'Guea"]                                                                                                                                                                                                                                                      2
+['59&rsquor;|1:0|Dick Nanninga|for Johnny Rep', '72&rsquor;|1:0|Wim Suurbier|for Wim Jansen']                                                                                                                                                                                                                 2
+['29&rsquor;|0:0|Peter Ducke|for Wolfgang Seguin', '72&rsquor;|1:1|Hans-Jürgen Kreische|for Eberhard Vogel']                                                                                                                                                                                                  2
+['63&rsquor;|1:0|Colin Bell|for Bobby Charlton', '63&rsquor;|1:0|Jeff Astle|for Francis Lee']                                                                                                                                                                                                                 2
+['63&rsquor;|0:0|Álvaro Morata|for Marco Asensio', '63&rsquor;|0:0|Carlos Soler|for Gavi', '75&rsquor;|0:0|Nico Williams|for Ferrán Torres', '98&rsquor;|0:0|Ansu Fati|for Dani Olmo', '98&rsquor;|0:0|Alejandro Balde|for Jordi Alba', '118&rsquor;|0:0|Pablo Sarabia|for Nico Williams']                    1
+['46&rsquor;|2:0|Eray Cömert|for Fabian Schär', '54&rsquor;|3:0|Denis Zakaria|for Remo Freuler', '54&rsquor;|3:0|Haris Seferović|for Djibril Sow', '66&rsquor;|4:1|Noah Okafor|for Ruben Vargas', '89&rsquor;|5:1|Ardon Jasari|for Breel Embolo']                                                             1
+['62&rsquor;|1:1|Ante Budimir|for Bruno Petković', '68&rsquor;|1:1|Mario Pašalić|for Andrej Kramarić', '99&rsquor;|1:1|Nikola Vlašić|for Mateo Kovačić', '99&rsquor;|1:1|Lovro Majer|for Luka Modrić', '106&rsquor;|1:1|Marko Livaja|for Ante Budimir', '106&rsquor;|1:1|Mislav Oršić|for Ivan Perišić']      1
+['46&rsquor;|4:0|Hong Chul|for Kim Jin-su', '46&rsquor;|4:0|Son Jun-ho|for Jung Woo-young', '65&rsquor;|4:0|Paik Seung-ho|for Hwang In-beom', '74&rsquor;|4:0|Lee Kangin|for Lee Jae-sung', '80&rsquor;|4:1|Hwang Ui-jo|for Cho Guesung']                                                                     1
+['64&rsquor;|1:0|Arkadiusz Milik|for Sebastian Szymański', '71&rsquor;|1:0|Nicola Zalewski|for Jakub Kamiński', '71&rsquor;|1:0|Krystian Bielik|for Grzegorz Krychowiak', '86&rsquor;|2:0|Jan Bednarek|for Jakub Kiwior', '87&rsquor;|2:0|Kamil Grosicki|for Przemysław Frankowski']                          1
+Name: count, dtype: int64
+
+>> ASISTENCIA_ESTADIO <<
+asistencia_estadio
+NaN        78
+45000.0    12
+43000.0    10
+48000.0     9
+52000.0     9
+65000.0     8
+78011.0     6
+41000.0     6
+36000.0     6
+31800.0     6
+28000.0     6
+66000.0     6
+72000.0     6
+80000.0     6
+25000.0     6
+46000.0     5
+44190.0     5
+35500.0     5
+20000.0     5
+50000.0     5
+Name: count, dtype: int64
+
+>> TEMPERATURA_C <<
+temperatura_c
+NaN     114
+23.9     11
+24.9     10
+25.2     10
+24.5      9
+26.3      9
+25.9      9
+25.8      9
+20.4      8
+26.2      8
+23.4      8
+23.3      8
+23.5      8
+28.1      8
+27.5      8
+24.7      8
+24.2      8
+30.5      8
+22.8      8
+28.6      7
+Name: count, dtype: int64
+
+# - - - - - .DESCRIBE() - - - - - #
+       home_score     home_xg  ...         Year  asistencia_estadio
+count  979.000000  131.000000  ...   979.000000        9.010000e+02
+mean     1.768131    1.438931  ...  1989.358529        8.992093e+04
+std      1.589319    0.855891  ...    23.959005        6.625402e+05
+min      0.000000    0.100000  ...  1930.000000       -1.000000e+00
+25%      1.000000    0.800000  ...  1974.000000        3.180000e+04
+50%      1.000000    1.300000  ...  1994.000000        4.273800e+04
+75%      3.000000    1.950000  ...  2010.000000        6.187400e+04
+max     10.000000    5.200000  ...  2022.000000        9.999999e+06
+
+[8 rows x 9 columns]
+
+
+
+Las conclusiones que se llevarán a cabo serán acerca de las columnas relevantes para el análisis.
+
+            # - - - - - PARTIDOS - - - - - #
+
+1. Observamos que hay fechas en todo tipo de formatos e idiomas en la columna de 'date' del DataFrame obtenido al leer 'matches_mundial2026.csv'.
+2. Hay numerosos ID de estadios que están repetidos múltiples veces en la columna de 'stage_id' del DataFrame obtenido de 'worldcup_venues.csv'.
+3. Hay nombres de países que están en minúscula en la columan de 'country' del DataFrame obtenido de 'worldcup_venues.csv'.
+4. Hay valores de las columnas 'home_team_id' y 'away_team_id' del DataFrame de 'matches_mundial2026.csv' repetidos.
+5. Hay números surrealistas de penaltis en las columnas 'home_penalti_score' y 'away_penalti_score' del DataFrame 'matches_mundial2026.csv'
+que se creen ser 10 veces mayor que el verdadero valor.
+6. Hay IDs de árbitros que están repetidos en la columna 'referee_id' del DataFrame obtenido del documento 'matches_mundial2026.csv'.
+
+
+            # - - - - - JUGADORES - - - - - #
+
+1. Los nombres de '2026player_stats.csv' tienen los acentos corruptos; los de '2026squads_and_players.csv' son correctos y son los que se usan.
+2. Hay jugadores distintos con el mismo nombre (siete 'Mc' y dos 'Ali Ahmed'), así que los duplicados se buscan por 'player_id' y no por nombre.
+3. Los 213 jugadores sin minutos tienen las estadísticas vacías: se rellenan con 0.
+4. Hay 18 jugadores con calificación 0 habiendo jugado uno o dos minutos: no es una nota real, se trata como dato faltante y se imputa.
+5. Faltan 90 valores de mercado, y los tiros y la calificación de 107 jugadores que sí han jugado.
+
+
+            # - - - - - EVENTOS - - - - - #
+
+1. Hay registros vacíos (sin partido, jugador ni tipo), varios de ellos con 'event_id' negativo: se eliminan.
+2. Hay minutos imposibles (negativos o de 301 en adelante): se eliminan. Los registros sin minuto se conservan para imputarlos.
+3. La revisión del VAR aparece escrita de dos formas ('VAR Review' y 'Review VAR'): se unifican.
+4. Hay eventos repetidos con el mismo 'event_id'.
+
