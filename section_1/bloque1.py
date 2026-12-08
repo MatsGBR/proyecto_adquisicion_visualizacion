@@ -26,9 +26,6 @@ RUTA_SALIDA = CARPETA_SCRIPT
 # =====================================================================================
 # 2. CONSTANTES
 # =====================================================================================
-# TODO: ETAPA B: aquí irán los diccionarios de traducción (rondas, posiciones, eventos).
-# En la etapa A se quedan donde están, dentro de cada función.
-
 CONCLUSIONES = """
 Las conclusiones que se llevarán a cabo serán acerca de las columnas relevantes para el análisis.
 
@@ -45,16 +42,19 @@ que se creen ser 10 veces mayor que el verdadero valor.
 
             # - - - - - JUGADORES - - - - - #
 
-1. 
-2. 
-3. 
+1. Los nombres de '2026player_stats.csv' tienen los acentos corruptos; los de '2026squads_and_players.csv' son correctos y son los que se usan.
+2. Hay jugadores distintos con el mismo nombre (siete 'Mc' y dos 'Ali Ahmed'), así que los duplicados se buscan por 'player_id' y no por nombre.
+3. Los 213 jugadores sin minutos tienen las estadísticas vacías: se rellenan con 0.
+4. Hay 18 jugadores con calificación 0 habiendo jugado uno o dos minutos: no es una nota real, se trata como dato faltante y se imputa.
+5. Faltan 90 valores de mercado, y los tiros y la calificación de 107 jugadores que sí han jugado.
 
 
             # - - - - - EVENTOS - - - - - #
 
-1. 
-2. 
-3. 
+1. Hay registros vacíos (sin partido, jugador ni tipo), varios de ellos con 'event_id' negativo: se eliminan.
+2. Hay minutos imposibles (negativos o de 301 en adelante): se eliminan. Los registros sin minuto se conservan para imputarlos.
+3. La revisión del VAR aparece escrita de dos formas ('VAR Review' y 'Review VAR'): se unifican.
+4. Hay eventos repetidos con el mismo 'event_id'.
 """
 
 MATCHES_COLUMNS = ['match_id', 'date', 'stage_id', 'venue_id', 'home_team_id',
@@ -90,7 +90,7 @@ PATRONES_FECHA = {
     "dd de mes de aaaa":     rf"^(?P<dia>\d{{1,2}})\s+de\s+(?P<mes>{MESES_ES})\s+de\s+(?P<anio>\d{{4}})$",
 }
 
-STAGES_TRANSLATION = {'Group Stage': 'Fase De Grupos', 'Round of 32': 'Treintaidosavos', 'Round of 16': 'Dieciseisavos',
+STAGES_TRANSLATION = {'Group Stage': 'Fase De Grupos', 'Round of 32': 'Dieciseisavos De Final', 'Round of 16': 'Octavos De Final',
                       'Quarter-finals': 'Cuartos De Final', 'Semi-finals': 'Semifinales', 'Third-place match': 'Tercer Puesto',
                       'Final': 'Final'}
 
@@ -108,13 +108,33 @@ PLAYERS_COLUMNS_RENAMING = {'player_name': 'nombre_jugador', 'team_id': 'selecci
                               'saves': 'paradas', 'goals_conceded': 'goles_concedidos',
                               'average_rating': 'calificacion_media'}
 
+# Columnas finales, en el orden del enunciado
+PARTIDOS_COLUMNS = ['fecha_partido', 'ronda', 'estadio', 'ciudad_partido', 'pais_partido',
+                    'seleccion_local', 'seleccion_visitante', 'marcador_local', 'marcador_visitante',
+                    'prorroga', 'penalty_local', 'penalty_visitante', 'arbitro_partido']
+
+JUGADORES_ESTADISTICAS = ['partidos_jugados', 'minutos_jugados', 'goles', 'asistencias', 'tiros',
+                          'tarjetas_amarillas', 'tarjetas_rojas', 'paradas', 'goles_concedidos']
+
+JUGADORES_COLUMNS = ['seleccion_nacional', 'club_jugador', 'partidos_seleccion', 'posicion',
+                     'valor_mercado'] + JUGADORES_ESTADISTICAS + ['calificacion_media']
+
+EVENTOS_COLUMNS = ['minuto_evento', 'index_partido', 'nombre_jugador', 'tipo_evento', 'seleccion_evento']
+
+# Los penaltis de la tanda figuran en el minuto 121, así que es el máximo posible
+MINUTO_MAXIMO = 121
+
+# Variable con la que se estima la calificación de cada posición
+REGRESION_POR_POSICION = {'Portero': 'paradas', 'Defensa': 'minutos_jugados',
+                          'Medio': 'minutos_jugados', 'Delantero': 'goles'}
+
 EVENTS_COLUMNS = ['event_id', 'minute', 'match_id', 'player_id', 'event_type', 'team_id']
 
 EVENTS_COLUMNS_RENAMING = {'event_id': 'index_evento', 'minute': 'minuto_evento', 'match_id': 'index_partido',
                            'player_id': 'nombre_jugador', 'event_type': 'tipo_evento', 'team_id': 'seleccion_evento'}
 
-EVENTS_MAP = {'english': ['Goal', 'Assist', 'Yellow Card', 'Red Card', 'Review VAR', 'Penalty Shootout Goal', 'Penalty Shootout Miss'],
-              'espanol': ['Gol', 'Asistencia', 'Tarjeta amarilla', 'Tarjeta roja', 'Revision VAR', 'Gol penalty', 'Fallo penalty']}
+EVENTS_MAP = {'english': ['Goal', 'Assist', 'Yellow Card', 'Red Card', 'Review VAR', 'VAR Review', 'Penalty Shootout Goal', 'Penalty Shootout Miss'],
+              'espanol': ['Gol', 'Asistencia', 'Tarjeta amarilla', 'Tarjeta roja', 'Revision VAR', 'Revision VAR', 'Gol penalty', 'Fallo penalty']}
 
 # Traducción de selecciones al español. Incluye variantes habituales del nombre en inglés
 # (FIFA / ISO); las claves sobrantes no afectan al resultado.
@@ -149,7 +169,6 @@ TEAMS_TRANSLATION = {
 # =====================================================================================
 # 3. FUNCIONES AUXILIARES
 # =====================================================================================
-# TODO: ETAPA B: crear_mapa() y mapear().
 def exploracion_inicial(df: pd.DataFrame):
     """
     Recibe: un DataFrame.
@@ -176,23 +195,46 @@ def exploracion_inicial(df: pd.DataFrame):
     
     print("\n")
 
-def crear_mapa(df: pd.DataFrame, key, value):
-    
-    conflictos = df.groupby(key)[value].nunique()
-    conflictos = conflictos[conflictos > 1]
+def crear_catalogo(df: pd.DataFrame, key: str, values: list) -> pd.DataFrame:
+    """
+    Recibe: un DataFrame, su columna identificadora y las columnas de texto que interesan.
 
-    if not conflictos.empty: # Una condición por si hay duplicados para decidir con cual quedarnos; sólo muestra por pantalla en caso de conflicto.
-        print(f"Conflictos en {value}: {len(conflictos)} claves con varios valores")
-        print(df[df[key].isin(conflictos.index)])
-    
-    mapa = (df
-            .dropna(subset=[key, value])
-            .astype({key: int})
-            .drop_duplicates(subset=key)
-            .set_index(key)[value])
-    mapa = mapa.str.strip()
-    
-    return mapa
+    Devuelve: DataFrame con esas columnas y una única fila por identificador, listo para unir.
+    """
+    catalogo = df[[key] + values].dropna(subset=[key]).drop_duplicates()
+    catalogo = catalogo.astype({key: int})
+    for value in values:
+        catalogo[value] = catalogo[value].str.strip()
+
+    # Si un mismo identificador tiene varios valores, se avisa y se conserva el primero
+    conflictos = catalogo[catalogo.duplicated(subset=key, keep=False)]
+    if not conflictos.empty:
+        print(f"Conflictos en {key}:\n{conflictos}")
+
+    return catalogo.drop_duplicates(subset=key)
+
+def unir(df: pd.DataFrame, catalogo: pd.DataFrame, columna: str, renombrar: dict) -> pd.DataFrame:
+    """
+    Une a df (por su columna identificadora 'columna') las columnas de un catálogo, renombradas
+    según 'renombrar', que incluye la clave: {clave: columna, columna_catalogo: nombre_final}.
+    La columna identificadora se elimina tras la unión.
+
+    Comprueba que la unión no altera el número de filas y avisa de las que quedan sin pareja.
+
+    Devuelve: nuevo DataFrame.
+    """
+    derecha = catalogo.rename(columns=renombrar)
+    # validate='many_to_one' da error si la clave está repetida en el catálogo
+    unido = df.merge(derecha, on=columna, how='left', validate='many_to_one', indicator=True)
+
+    if len(unido) != len(df):
+        raise ValueError(f"La unión por {columna} cambia las filas: {len(df)} -> {len(unido)}")
+
+    sin_pareja = (unido['_merge'] == 'left_only').sum()
+    if sin_pareja > 0:
+        print(f"Aviso: {sin_pareja} filas sin pareja al unir por {columna}")
+
+    return unido.drop(columns=[columna, '_merge'])
 
 def normalizar_fechas(serie):
     """
@@ -266,7 +308,6 @@ def cargar_datos():
 # =====================================================================================
 # 5. EXPLORACIÓN INICIAL
 # =====================================================================================
-# TODO: Terminar las conclusiones
 def explorar(datos):
     """
     Exploración inicial de todos los datasets: contenido, formato y tamaño.
@@ -288,130 +329,119 @@ def explorar(datos):
 # =====================================================================================
 # 6. CONSTRUCCIÓN Y LIMPIEZA  (pasos 2–6)
 # =====================================================================================
-# TODO: Debugear y organizar/limpiar
-def crear_partidos(df_matches2026_raw, df_venues_raw, referees_mapping, teams_mapping, stages_mapping):
+def crear_partidos(df_matches2026_raw, venues, referees, teams, stages):
     """
     Construye el DataFrame partidos: 13 columnas, índice index_partido.
 
     Devuelve: nuevo DataFrame; no modifica las entradas.
     """
-    
+
     # Creamos el DataFrame de partidos usando df_matches2026_raw como base
-    partidos = df_matches2026_raw[MATCHES_COLUMNS]
-    
-    # Renombramos las columnas
-    partidos = partidos.rename(columns=MATCHES_COLUMNS_RENAMING)
+    partidos = df_matches2026_raw[MATCHES_COLUMNS].drop_duplicates(subset=['match_id'])
+    partidos['match_id'] = partidos['match_id'].astype(int)
 
-    # Transformamos la columna index_partido a int y la marcamos cómo índice del DataFrame
-    partidos['index_partido'] = partidos['index_partido'].astype("int")
-    partidos = (partidos
-                .drop_duplicates(subset=['index_partido'])
-                .set_index('index_partido'))
+    # Unimos los equipos, la ronda, el estadio y el árbitro a partir de sus identificadores
+    partidos = unir(partidos, teams, 'home_team_id',
+                    {'team_id': 'home_team_id', 'team_name': 'seleccion_local'})
+    partidos = unir(partidos, teams, 'away_team_id',
+                    {'team_id': 'away_team_id', 'team_name': 'seleccion_visitante'})
+    partidos = unir(partidos, stages, 'stage_id', {'stage_name': 'ronda'})
+    partidos = unir(partidos, venues, 'venue_id',
+                    {'stadium_name': 'estadio', 'city': 'ciudad_partido', 'country': 'pais_partido'})
+    partidos = unir(partidos, referees, 'referee_id', {'name': 'arbitro_partido'})
 
-    # Mapeamos los equipos y los estilizamos
-    partidos['seleccion_local'] = (partidos['seleccion_local']
-                                   .map(teams_mapping))
-    partidos['seleccion_visitante'] = (partidos['seleccion_visitante']
-                                       .map(teams_mapping))
+    # Renombramos el resto de columnas y fijamos el índice
+    partidos = partidos.rename(columns=MATCHES_COLUMNS_RENAMING).set_index('index_partido')
 
-    # Se mapean las fechas y se escriben en el formato escogido
+    # Se normalizan las fechas, las rondas y los países
     partidos['fecha_partido'] = normalizar_fechas(partidos['fecha_partido'])
+    partidos['ronda'] = partidos['ronda'].map(STAGES_TRANSLATION)
+    partidos['pais_partido'] = partidos['pais_partido'].str.upper()
 
-    # Reemplazamos cada número con la fase a la que representa
-    partidos['ronda'] = (partidos['ronda']
-                         .map(stages_mapping)
-                         .map(STAGES_TRANSLATION))
+    # Hay un partido cuyo árbitro no consta en los datos originales
+    partidos['arbitro_partido'] = partidos['arbitro_partido'].fillna('Desconocido')
 
-    # Limpiando y asociando las ciudades, los países y los estadios
-    venues = (df_venues_raw
-            .assign(venue_id=lambda d: d['venue_id'].astype(int))
-            .drop_duplicates(subset=['venue_id'])
-            .set_index('venue_id'))
-    partidos.insert(3, 'ciudad_partido', partidos['estadio'].map(venues['city'].str.strip()))
-    partidos.insert(4, 'pais_partido',   partidos['estadio'].map(venues['country'].str.strip().str.upper()))
-    partidos['estadio'] = partidos['estadio'].map(venues['stadium_name'].str.strip())
-    
-    # Prórroga
+    # Prórroga: si hubo penaltis, también hubo prórroga
     partidos['prorroga'] = partidos['prorroga'].map(MATCHES_AET_MAPPING)
     hubo_penaltis = partidos['penalty_local'].notna() | partidos['penalty_visitante'].notna()
     partidos['prorroga'] = partidos['prorroga'].mask(hubo_penaltis, 'SI')
-    
-    # Tratamos las columnas de los penalties
-    ## Penaltis locales
-    partidos['penalty_local'] = partidos['penalty_local'].fillna(0)
-    partidos['penalty_local'] = partidos['penalty_local'].mask(partidos['penalty_local'] >= 10, partidos['penalty_local'] / 10)
-    partidos['penalty_local'] = partidos['penalty_local'].astype('int')
-    ## Penaltis visitantes
-    partidos['penalty_visitante'] = partidos['penalty_visitante'].fillna(0)
-    partidos['penalty_visitante'] = partidos['penalty_visitante'].mask(partidos['penalty_visitante'] >= 10, partidos['penalty_visitante'] / 10)
-    partidos['penalty_visitante'] = partidos['penalty_visitante'].astype('int')
 
-    # Tratamos la columna de los árbitros
-    partidos['arbitro_partido'] = (partidos['arbitro_partido']
-                                   .map(referees_mapping))
+    # Penaltis: 0 si no aplica; los valores originales están multiplicados por 10
+    for columna in ['penalty_local', 'penalty_visitante']:
+        partidos[columna] = partidos[columna].fillna(0)
+        partidos[columna] = partidos[columna].mask(partidos[columna] >= 10, partidos[columna] / 10)
+        partidos[columna] = partidos[columna].astype(int)
 
-    return partidos
+    return partidos[PARTIDOS_COLUMNS]
 
-def crear_jugadores(df_playerstats_raw, df_squads_raw, teams_mapping):
+def crear_jugadores(df_playerstats_raw, df_squads_raw, teams):
     """
-    Construye el DataFrame jugadores: 15 columnas, índice nombre_jugador.
+    Construye el DataFrame jugadores: 15 columnas más player_id como índice provisional.
+    El índice definitivo (nombre_jugador) se fija tras las imputaciones, porque hay
+    jugadores distintos que comparten nombre.
 
     Devuelve: nuevo DataFrame; no modifica las entradas.
     """
 
-    # Creamos el df de los dfs que ya tenemos
-    jugadores = pd.merge(df_squads_raw[SQUADS_COLUMNS], 
-                        df_playerstats_raw[PLAYERS_STATS_COLUMNS], on='player_id', how='left')
+    # Los duplicados se buscan por identificador: hay jugadores distintos con el mismo nombre
+    squads = df_squads_raw[SQUADS_COLUMNS].drop_duplicates(subset=['player_id'])
+    stats = df_playerstats_raw[PLAYERS_STATS_COLUMNS].drop_duplicates(subset=['player_id'])
+
+    # Unimos plantillas y estadísticas comprobando que no cambian las filas
+    jugadores = squads.merge(stats, on='player_id', how='left', validate='one_to_one')
+    if len(jugadores) != len(squads):
+        raise ValueError(f"La unión de jugadores cambia las filas: {len(squads)} -> {len(jugadores)}")
+    jugadores = unir(jugadores, teams, 'team_id', {'team_name': 'seleccion_nacional'})
 
     # Renombramos las columnas del df como nos piden
-    jugadores = jugadores.rename(columns=PLAYERS_COLUMNS_RENAMING)
-
-    # Eliminamos jugadores duplicados y hacemos de los nombres los índices
-    jugadores = jugadores.drop_duplicates(subset=['player_id'])
-    jugadores = jugadores.set_index('nombre_jugador')
-
-    #
-    jugadores['seleccion_nacional'] = jugadores['seleccion_nacional'].astype(int) # <----
-    jugadores['seleccion_nacional'] = (jugadores['seleccion_nacional']
-                                       .map(teams_mapping))
-
-    # Mapeamos las posiciones de los jugadores
+    jugadores = jugadores.rename(columns=PLAYERS_COLUMNS_RENAMING).set_index('player_id')
+    jugadores['nombre_jugador'] = jugadores['nombre_jugador'].str.strip()
     jugadores['posicion'] = jugadores['posicion'].map(POSITIONS_MAPPING)
-    jugadores = jugadores.drop(columns=['player_id'])
 
-    return jugadores
+    # Tiros sin dato: como mínimo, tantos como goles (0 para quien no ha jugado)
+    jugadores['tiros'] = jugadores['tiros'].fillna(jugadores['goles'])
 
-def crear_eventos(df_register_raw, players_mapping, teams_mapping):
+    # Estadísticas sin dato (jugadores sin minutos, o paradas y goles concedidos de quien no es portero): 0
+    jugadores[JUGADORES_ESTADISTICAS] = jugadores[JUGADORES_ESTADISTICAS].fillna(0).astype(int)
+
+    # Un 0 de quien ha jugado no es una nota real: se deja como nulo para imputarlo después.
+    # Quien no ha jugado no puede tener nota estimada: se queda a 0.
+    ha_jugado = jugadores['minutos_jugados'] > 0
+    jugadores['calificacion_media'] = (jugadores['calificacion_media']
+                                       .mask(ha_jugado & (jugadores['calificacion_media'] == 0))
+                                       .where(ha_jugado, 0))
+
+    return jugadores[['nombre_jugador'] + JUGADORES_COLUMNS]
+
+def crear_eventos(df_register_raw, players, teams):
     """
     Construye el DataFrame eventos: 5 columnas, índice index_evento.
 
     Devuelve: nuevo DataFrame; no modifica las entradas.
     """
 
-    # Creamos el df
-    eventos = df_register_raw[EVENTS_COLUMNS]
+    # Eliminamos los registros vacíos y los de identificador negativo
+    eventos = df_register_raw[EVENTS_COLUMNS].dropna(subset=['match_id', 'player_id', 'event_type', 'team_id'])
+    eventos = eventos[eventos['event_id'] > 0]
 
-    # Renombramos las columnas
-    eventos = eventos.rename(columns=EVENTS_COLUMNS_RENAMING)
-    
-    # Transformamos y eliminamos los eventos duplicados
-    eventos['index_evento'] = eventos['index_evento'].astype(int)
-    eventos = eventos.drop_duplicates(subset=['index_evento'])
-    eventos = eventos[eventos['index_evento'] > 0]
-    eventos = eventos.set_index('index_evento')
+    # Eliminamos los minutos imposibles. Los nulos se conservan para imputarlos. Se hace antes
+    # de quitar duplicados para no quedarnos con la copia errónea de un evento.
+    eventos = eventos[eventos['minute'].isna() | eventos['minute'].between(0, MINUTO_MAXIMO)]
+    eventos = eventos.drop_duplicates(subset=['event_id']).sort_values('event_id')
+    eventos = eventos.astype({'event_id': int, 'match_id': int, 'player_id': int, 'team_id': int})
 
-    eventos['nombre_jugador'] = eventos['nombre_jugador'].map(players_mapping)
+    # Unimos los nombres de jugadores y selecciones
+    eventos = unir(eventos, players, 'player_id', {'player_name': 'nombre_jugador'})
+    eventos = unir(eventos, teams, 'team_id', {'team_name': 'seleccion_evento'})
 
-    events_mapping = pd.DataFrame(EVENTS_MAP)
-    events_mapping = events_mapping.set_index(['english'])['espanol']
-    eventos['tipo_evento'] = eventos['tipo_evento'].map(events_mapping)
+    # Renombramos las columnas y fijamos el índice
+    eventos = eventos.rename(columns=EVENTS_COLUMNS_RENAMING).set_index('index_evento')
 
-    eventos['seleccion_evento'] = eventos['seleccion_evento'].map(teams_mapping)
+    # Traducimos los tipos de evento
+    traduccion = dict(zip(EVENTS_MAP['english'], EVENTS_MAP['espanol']))
+    eventos['tipo_evento'] = eventos['tipo_evento'].str.strip().map(traduccion)
 
-    '''    tiempo_imposible = eventos['minuto_evento'] < 0
-    eventos['minuto_evento'] = eventos['minuto_evento'].mask(tiempo_imposible, pd.NA).dropna()'''
-
-    return eventos
+    return eventos[EVENTOS_COLUMNS]
 
 
 # =====================================================================================
@@ -429,38 +459,46 @@ def imputacion_media(df: pd.DataFrame, var: str, com: str) -> pd.DataFrame:
 
     return df
     
-def imputacion_regresion(df: pd.DataFrame, y: str, x: str) -> pd.DataFrame:
+def imputacion_calificacion(jugadores: pd.DataFrame) -> pd.DataFrame:
     """
-    Completa los datos faltantes de la columna y de un dataframe mediante una imputación
-    entrenando un modelo de regresión con los datos que compartan el mismo valor en la 
-    columna x.
-    
-    Devuelve: Un dataframe con los datos de la columna y completos.
+    Completa calificacion_media con una regresión lineal por posición, usando como variable
+    explicativa la indicada en REGRESION_POR_POSICION. Sólo entrena con jugadores que han
+    disputado minutos, para que los 0 de quienes no han jugado no sesguen el modelo.
+
+    Devuelve: nuevo DataFrame con la columna completa (entre 0 y 10).
     """
-    df_train = df.dropna(subset=[x, y]) #quitamos los valores nulos para poder entrenar el modelo
-    model = LinearRegression().fit(
-        df_train[[x]],
-        df_train[y]
-    )
-    mask = df[y].isna()
-    df_predict = df.copy()
-    df_predict[x] = df_predict[x].fillna(df_predict[x].mean()) #rellenamos con la media porque no puede tener valores nulos x
-    df.loc[mask, y] = model.predict(df_predict.loc[mask, [x]])
+    jugadores = jugadores.copy()
+    nula = jugadores['calificacion_media'].isna()
+
+    for posicion, x in REGRESION_POR_POSICION.items():
+        en_posicion = (jugadores['posicion'] == posicion) & (jugadores['minutos_jugados'] > 0)
+        train = jugadores[en_posicion & ~nula]
+        predecir = en_posicion & nula
+        if not predecir.any():
+            continue
+
+        model = LinearRegression().fit(train[[x]], train['calificacion_media'])
+        prediccion = model.predict(jugadores.loc[predecir, [x]])
+        jugadores.loc[predecir, 'calificacion_media'] = prediccion.clip(0, 10).round(2)
+
+    return jugadores
+
+def imputacion_interpolacion(df: pd.DataFrame, var: str, com: str) -> pd.DataFrame:
+    """
+    Completa los datos faltantes de var mediante interpolación lineal dentro de cada grupo
+    de com (los eventos de un mismo partido). Si el nulo es el primero o el último del grupo,
+    toma el valor conocido más cercano. El resultado se redondea a minutos enteros.
+
+    Devuelve: nuevo DataFrame con la columna var completa.
+    """
+    df = df.copy()
+    df[var] = (df.groupby(com)[var]
+               .transform(lambda s: s.interpolate("linear", limit_direction="both"))
+               .round()
+               .astype(int))
 
     return df
 
-def imputacion_interpolacion(df: pd.DataFrame, var: str) -> pd.DataFrame:
-    """
-    Completa los datos faltantes de var de un dataframe mediante una imputación por
-    interpolación local.
-    
-
-    Devuelve: Un dataframe con los datos de la columna var completos
-    """
-    df[var] = df[var].interpolate("linear")
-
-    return df
-    
 
 # =====================================================================================
 # 8. EXPORTACIÓN  (paso 8)
@@ -495,25 +533,27 @@ if __name__ == "__main__":
     with open(RUTA_SALIDA / "exploracion_inicial.txt", "w", encoding="utf-8") as f, \
          contextlib.redirect_stdout(f):
         explorar(datos)
-    print("Exploración guardada en exploracion.txt")
+    print("Exploración guardada en exploracion_inicial.txt")
 
-    # Mapeamos lo que vayamos a necesitar para ahorrar tener que hacerlo dentro de las funciones
-    teams_mapping = (crear_mapa(datos['teams'], 'team_id', 'team_name')
-                     .map(TEAMS_TRANSLATION))
-    players_mapping = crear_mapa(datos['playerstats'], 'player_id', 'player_name')
-    referees_mapping = crear_mapa(datos['referees'], 'referee_id', 'name')
-    stages_mapping = crear_mapa(datos['stages'], 'stage_id', 'stage_name')
+    # Catálogos (una fila por identificador) que se unirán a los DataFrames
+    teams = crear_catalogo(datos['teams'], 'team_id', ['team_name'])
+    teams['team_name'] = teams['team_name'].map(TEAMS_TRANSLATION)
+    # Nombres de la plantilla: los de playerstats tienen los acentos corruptos
+    players = crear_catalogo(datos['squads'], 'player_id', ['player_name'])
+    referees = crear_catalogo(datos['referees'], 'referee_id', ['name'])
+    stages = crear_catalogo(datos['stages'], 'stage_id', ['stage_name'])
+    venues = crear_catalogo(datos['venues'], 'venue_id', ['stadium_name', 'city', 'country'])
 
-    partidos = crear_partidos(datos["matches2026"], datos["venues"], referees_mapping,
-                              teams_mapping, stages_mapping)
-    jugadores = crear_jugadores(datos["playerstats"], datos["squads"], teams_mapping)
-    eventos = crear_eventos(datos["register"], players_mapping, teams_mapping)
+    partidos = crear_partidos(datos["matches2026"], venues, referees, teams, stages)
+    jugadores = crear_jugadores(datos["playerstats"], datos["squads"], teams)
+    eventos = crear_eventos(datos["register"], players, teams)
 
+    # Imputaciones
     jugadores = imputacion_media(jugadores, "valor_mercado", "seleccion_nacional")
-    jugadores.loc[jugadores["posicion"] == "Portero"] = imputacion_regresion(jugadores.loc[jugadores["posicion"] == "Portero"], "calificacion_media", "paradas")
-    jugadores.loc[jugadores["posicion"] == "Defensa"] = imputacion_regresion(jugadores.loc[jugadores["posicion"] == "Defensa"], "calificacion_media", "minutos_jugados")
-    jugadores.loc[jugadores["posicion"] == "Medio"] = imputacion_regresion(jugadores.loc[jugadores["posicion"] == "Medio"], "calificacion_media", "minutos_jugados")
-    jugadores.loc[jugadores["posicion"] == "Delantero"] = imputacion_regresion(jugadores.loc[jugadores["posicion"] == "Delantero"], "calificacion_media", "goles")
-    eventos = imputacion_interpolacion(eventos, "minuto_evento")
-    
+    jugadores = imputacion_calificacion(jugadores)
+    eventos = imputacion_interpolacion(eventos, "minuto_evento", "index_partido")
+
+    # Ya sin imputaciones pendientes, el nombre pasa a ser el índice
+    jugadores = jugadores.set_index("nombre_jugador")
+
     exportar(partidos, eventos, jugadores)
